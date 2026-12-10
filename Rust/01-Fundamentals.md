@@ -1860,9 +1860,7 @@ The most important distinction is:
 
 Understanding these tools will make it easier to configure, maintain, and develop Rust applications consistently.
 
----
-
-## References
+# References
 
 The following official resources are recommended for further reading.
 
