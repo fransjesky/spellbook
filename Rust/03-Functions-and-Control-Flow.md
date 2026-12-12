@@ -1,50 +1,17 @@
 # Functions and Control Flow
 
-## Overview
+Functions give a program named units of work. Control-flow constructs decide which work happens, how often it happens, and when execution should stop. Together, they let a program move beyond a straight sequence of instructions and express reusable behavior and decisions.
 
-Functions and control flow are fundamental concepts in programming. They allow developers to organize code into reusable units and determine how a program executes.
+Rust treats many constructs as expressions: they produce values that can be used by surrounding code. This chapter introduces function definitions and calls, parameters and return values, statements and expressions, conditional logic, loops, and pattern matching. Ownership rules still apply when values are passed to functions; Chapter 4 develops those rules in detail.
 
-Rust uses functions to divide programs into logical components. It also provides several control-flow constructs, including conditional expressions, loops, and pattern matching.
+## Functions
 
-An important characteristic of Rust is that it is an expression-oriented language. Unlike many programming languages, blocks and conditional constructs can produce values that can be assigned to variables or returned from functions.
-
-This chapter explores how functions work, how values are passed between functions, how execution is controlled, and how Rust handles expressions and pattern matching.
-
-**Rust Edition:** 2024  
-**Prerequisites:** Chapter 01, Introduction to Rust; Chapter 02, Variables and Data Types
-
-## Learning Objectives
-
-By the end of this chapter, you should be able to:
-
-- Understand the purpose and structure of functions.
-- Declare functions using the `fn` keyword.
-- Work with function parameters and arguments.
-- Understand function return types and return values.
-- Distinguish between statements and expressions.
-- Understand Rust's expression-oriented design.
-- Use conditional expressions with `if`, `else if`, and `else`.
-- Implement repetition using `loop`, `while`, and `for`.
-- Control loops using `break` and `continue`.
-- Understand labeled loops and returning values from loops.
-- Use pattern matching with `match`.
-- Understand wildcard and exhaustive matching.
-- Use `if let` for simplified pattern matching.
-- Apply best practices when designing functions and control flow.
-
-# Section 1: Understanding Functions
-
-## 1.1 What Is a Function?
-
-A function is a reusable block of code designed to perform a particular task. Functions help organize programs into smaller, manageable components.
-
-Instead of writing the same instructions repeatedly, you can define a function once and call it whenever necessary.
-
-For example:
+A **function** is a named block of code that can be called from another part of a program. Functions help organize a program into tasks with clear inputs and results.
 
 ```rust
 fn greet() {
-    println!("Hello, Rust!");
+    // Output: Welcome to Rust! (printed twice)
+    println!("Welcome to Rust!");
 }
 
 fn main() {
@@ -53,1415 +20,580 @@ fn main() {
 }
 ```
 
-Output:
+The `fn` keyword begins a function definition. `greet` is its name, parentheses contain its parameter list, and braces enclose its body. Calling `greet()` runs that body. In a binary program, `main` is the conventional entry point called when the program starts.
 
-```
-Hello, Rust!
-Hello, Rust!
-```
+#### Parameters and arguments
 
-In this example:
-
-- `fn` declares a function.
-- `greet` is the function name.
-- `()` contains the function's parameters, which are empty here.
-- `{}` contains the function body.
-- `greet()` calls the function.
-
-The function is executed each time it is called.
-
-## 1.2 Function Declaration
-
-Rust uses the `fn` keyword to declare functions.
-
-General syntax:
+A **parameter** is a named input in a function's definition. An **argument** is the value supplied for that parameter at a particular call.
 
 ```rust
-fn function_name() {
-    // Function body
-}
-```
-
-A function can contain variables, expressions, conditions, loops, and calls to other functions.
-
-Example:
-
-```rust
-fn calculate() {
-    let first = 10;
-    let second = 20;
-
-    let result = first + second;
-
-    println!("Result: {result}");
+fn greet(name: &str) {
+    // Output for the call below: Hello, Mira!
+    println!("Hello, {name}!");
 }
 
 fn main() {
-    calculate();
+    greet("Mira");
 }
 ```
 
-## 1.3 The Main Function
+Here, `name` is a parameter of type `&str`, and `"Mira"` is the argument. Each parameter in a Rust function definition must have a type annotation. The compiler checks that the argument at each call is compatible with the parameter type; Rust does not silently convert an unrelated value to make a call fit.
 
-Every executable Rust binary application requires an entry point named `main`.
-
-Example:
+A function can take several parameters. Their order matters because arguments are matched to parameters by position:
 
 ```rust
-fn main() {
-    println!("Application started");
-}
-```
-
-When the executable runs, the program begins executing through the `main` entry point.
-
-The `main` function does not require parameters or an explicit return type for an ordinary executable application.
-
-A Rust project can contain many functions, but execution begins at `main`.
-
-## 1.4 Calling Functions
-
-A function call executes the instructions inside a function.
-
-Example:
-
-```rust
-fn first() {
-    println!("First function");
-}
-
-fn second() {
-    println!("Second function");
+fn describe_book(title: &str, pages: u32) {
+    // Output: The Rust Guide has 240 pages.
+    println!("{title} has {pages} pages.");
 }
 
 fn main() {
-    first();
-    second();
+    describe_book("The Rust Guide", 240);
 }
 ```
 
-Output:
+The parameter types are part of the function's interface. A caller can use the function correctly by knowing its name, parameter order and types, and return type without needing to inspect its implementation.
 
-```text
-First function
-Second function
-```
+#### Return values
 
-Functions can also call other functions.
+A function can produce a value for its caller. The return type follows an arrow in the function signature:
 
 ```rust
-fn greet() {
-    println!("Hello!");
-}
-
-fn start_application() {
-    println!("Starting application...");
-    greet();
+fn add(left: i32, right: i32) -> i32 {
+    left + right
 }
 
 fn main() {
-    start_application();
+    let total = add(12, 8);
+    // Output: Total: 20
+    println!("Total: {total}");
 }
 ```
 
-This allows programs to be organized into multiple levels of responsibility.
+The final expression in the function body is its return value. It has no semicolon, because a semicolon would turn the expression into a statement and discard its value.
 
-## 1.5 Function Naming Conventions
-
-Rust uses `snake_case` for function names.
-
-Examples:
+Rust also supports `return`, which exits the current function immediately and provides a value:
 
 ```rust
-fn calculate_total() {}
-
-fn create_user() {}
-
-fn print_account_information() {}
-```
-
-Avoid names such as:
-
-```rust
-fn CalculateTotal() {}
-
-fn createUser() {}
-
-fn print_account_information_function() {}
-```
-
-Prefer concise, descriptive names that communicate what the function does.
-
-# Section 2: Function Parameters and Arguments
-
-## 2.1 What Are Parameters?
-
-Parameters are variables declared in a function signature. They allow a function to receive values from the code that calls it.
-
-Example:
-
-```rust
-fn greet(username: &str) {
-    println!("Hello, {username}!");
-}
-
-fn main() {
-    greet("Jesky");
-}
-```
-
-Here:
-
-- `username` is the parameter.
-- `&str` is its declared type.
-- `"Jesky"` is the argument passed to the function.
-
-Parameters allow functions to work with different input values.
-
-## 2.2 Parameters vs Arguments
-
-Although these terms are often used interchangeably, they have different meanings.
-
-| **Term**  | **Meaning**                                 |
-| --------- | ------------------------------------------- |
-| Parameter | A variable declared in a function signature |
-| Argument  | A value supplied when calling a function    |
-| Example:  |
-
-```rust
-fn add(first: i32, second: i32) {
-    println!("{}", first + second);
-}
-
-fn main() {
-    add(10, 20);
-}
-```
-
-In this example:
-
-- `first` and `second` are parameters.
-- `10` and `20` are arguments.
-
-## 2.3 Multiple Parameters
-
-A function can accept multiple parameters. Each parameter must have an explicit type annotation.
-
-Example:
-
-```rust
-fn introduce(username: &str, age: u32, city: &str) {
-    println!("{username} is {age} years old and lives in {city}.");
-}
-
-fn main() {
-    introduce("Jesky", 25, "Kyoto");
-}
-```
-
-Parameters are separated by commas.
-
-Rust requires their types to be specified in the function signature because the compiler must know how the function receives and uses its inputs.
-
-## 2.4 Type Requirements
-
-Arguments must match the parameter types.
-
-Invalid example:
-
-```rust
-fn calculate_age(age: u32) {
-    println!("Age: {age}");
-}
-
-fn main() {
-    calculate_age("25");
-}
-```
-
-The compiler rejects this code because the function expects a `u32`, but receives a string literal.
-
-Correct example:
-
-```rust
-fn calculate_age(age: u32) {
-    println!("Age: {age}");
-}
-
-fn main() {
-    calculate_age(25);
-}
-```
-
-Rust does not automatically convert unrelated types to satisfy function parameters.
-
-## 2.5 Function Signatures
-
-A function signature describes the function's name, parameters, and return type.
-
-Example:
-
-```rust
-fn calculate_total(price: f64, quantity: u32) -> f64 {
-    price * quantity as f64
-}
-```
-
-The signature tells us:
-
-- Function name: `calculate_total`.
-- First parameter: `price`, type `f64`.
-- Second parameter: `quantity`, type `u32`.
-- Return type: `f64`.
-
-Function signatures communicate how a function should be used. They are especially important when designing reusable APIs and larger applications.
-
-# Section 3: Function Return Values
-
-## 3.1 What Is a Return Value?
-
-A return value is the result produced by a function and provided to the code that called it. A function can calculate something and return the result instead of printing it directly.
-
-Example:
-
-```rust
-fn add(first: i32, second: i32) -> i32 {
-    first + second
-}
-
-fn main() {
-    let result = add(10, 20);
-
-    println!("Result: {result}");
-}
-```
-
-Output:
-
-```text
-Result: 30
-```
-
-The function returns an integer to its caller.
-
-## 3.2 Return Type Syntax
-
-Rust uses the arrow `->` to declare a function's return type.
-
-General syntax:
-
-```rust
-fn function_name() -> ReturnType {
-    // Function body
-}
-```
-
-Example:
-
-```rust
-fn get_age() -> u32 {
-    25
-}
-
-fn main() {
-    let age = get_age();
-
-    println!("Age: {age}");
-}
-```
-
-The function returns a `u32`.
-
-## 3.3 Implicit Return
-
-Rust allows functions to return a value through their final expression.
-
-Example:
-
-```rust
-fn calculate_total(price: f64, quantity: u32) -> f64 {
-    price * quantity as f64
-}
-```
-
-Notice that the final expression does not have a semicolon. Its value becomes the function's return value. This is called an implicit return.
-
-## 3.4 Explicit Return
-
-Rust also supports the `return` keyword.
-
-Example:
-
-```rust
-fn calculate_total(price: f64, quantity: u32) -> f64 {
-    return price * quantity as f64;
-}
-```
-
-The `return` keyword immediately exits the function and returns the specified value. Both examples produce the same result.
-
-However, Rust conventionally uses the final expression for straightforward return values. Use explicit `return` when an early exit improves clarity.
-
-Example:
-
-```rust
-fn calculate_discount(price: f64) -> f64 {
-    if price <= 0.0 {
-        return 0.0;
+fn absolute_difference(left: i32, right: i32) -> i32 {
+    if left >= right {
+        return left - right;
     }
 
-    price * 0.10
+    right - left
+}
+```
+
+Use a final expression for the ordinary result. An explicit `return` is useful for an early exit when it makes the function's structure clearer.
+
+#### The unit value
+
+A function that does not declare another return type returns the **unit value**, written `()`. The unit type has one value, also written `()`, and represents the absence of a meaningful result.
+
+```rust
+fn announce(message: &str) {
+    // Output: Ready
+    println!("{message}");
 }
 
 fn main() {
-    let discount = calculate_discount(100.0);
-
-    println!("Discount: {discount}");
+    let result = announce("Ready");
+    assert_eq!(result, ());
 }
 ```
 
-## 3.5 Returning Multiple Values
+The function's effective return type is `()`. Functions that primarily perform an action, such as printing, commonly return unit.
 
-Rust functions can return multiple values using tuples.
+#### Returning related values
 
-Example:
+A function can return one compound value, such as a tuple, when it needs to provide a small, fixed group of related results:
 
 ```rust
-fn get_user() -> (&'static str, u32) {
-    ("Jesky", 25)
-}
-
-fn main() {
-    let user = get_user();
-
-    println!("Username: {}", user.0);
-    println!("Age: {}", user.1);
-}
-```
-
-The return type is:
-
-```text
-(&'static str, u32)
-```
-
-The function returns a tuple containing a string slice with a static lifetime and an unsigned integer.
-
-You can also destructure the returned tuple:
-
-```rust
-fn get_user() -> (&'static str, u32) {
-    ("Jesky", 25)
+fn dimensions() -> (u32, u32) {
+    (1920, 1080)
 }
 
 fn main() {
-    let (username, age) = get_user();
-
-    println!("Username: {username}");
-    println!("Age: {age}");
+    let (width, height) = dimensions();
+    // Output: 1920 by 1080
+    println!("{width} by {height}");
 }
 ```
 
-Tuples are useful for returning a small, fixed group of related values. For more complex return data, Rust provides structs, which will be introduced in a later chapter.
+Tuples work well for a small number of results whose meaning is clear. When results need descriptive field names or represent a larger concept, a struct is usually easier to understand. Structs are covered later in the Rust materials.
 
-## 3.6 Functions Without Explicit Return Types
+#### Function names and organization
 
-A function without an explicit return type returns the unit type `()`.
+Rust function names use `snake_case`, such as `calculate_total` and `read_configuration`. Choose a name that describes the task, and give a function a focused responsibility. A function that does one understandable job is easier to call, explain, and change than one that combines unrelated tasks.
 
-Example:
+Functions may be defined before or after their call sites in the same module. A function can also call other functions. Breaking a larger task into smaller functions is useful when each name clarifies the program's structure; splitting code into tiny functions without a clear purpose can make it harder to follow.
+
+## Statements, Expressions, and Blocks
+
+Rust distinguishes **statements**, which perform an action without producing a value, from **expressions**, which evaluate to a value. This distinction explains the role of semicolons and why the last line of a function can return a value.
+
+#### Statements and expressions
+
+A `let` declaration is a statement. The value on its right-hand side is an expression, but the declaration itself does not produce a value that can be assigned elsewhere.
 
 ```rust
-fn greet() {
-    println!("Hello, Rust!");
-}
+let number = 5;
 ```
 
-This function performs an action but does not return a meaningful value.
-
-Its effective signature is:
+An arithmetic operation, a function call, and a literal are examples of expressions:
 
 ```rust
-fn greet() -> ()
-```
-
-The unit type represents the absence of a meaningful value.
-
-# Section 4: Statements and Expressions
-
-This section introduces one of Rust's most important language characteristics. Rust is an expression-oriented language. Understanding the difference between statements and expressions is essential for writing idiomatic Rust.
-
-## 4.1 What Is a Statement?
-
-A statement performs an action but does not produce a value. Variable declarations are examples of statements.
-
-Example:
-
-```rust
-fn main() {
-    let age = 25;
-}
-```
-
-The declaration `let age = 25;` is a statement. It introduces a variable binding but does not produce a value that can be assigned to another variable.
-
-## 4.2 What Is an Expression?
-
-An expression evaluates to a value.
-
-Examples:
-
-```rust
-10 + 20
-```
-
-```rust
+5 + 6
 true
+String::from("hello")
 ```
 
-```rust
-{
-    let first = 10;
-    let second = 20;
+Expressions can be part of larger expressions. For example, the expression `5 + 6` produces `11`, and that value can be used as the right-hand side of a `let` statement.
 
-    first + second
-}
-```
+#### Semicolons and final expressions
 
-Each expression produces a value. Expressions can be used in assignments, function arguments, and return values.
-
-## 4.3 Statements vs Expressions
-
-Consider:
-
-```rust
-fn main() {
-    let first = 10;
-    let second = 20;
-
-    let result = first + second;
-
-    println!("{result}");
-}
-```
-
-Here:
-
-- `let first = 10;` is a statement.
-- `let second = 20;` is a statement.
-- `first + second` is an expression.
-- `println!` is a macro invocation.
-
-The expression `first + second` produces a value that is assigned to `result`.
-
-## 4.4 The Importance of Semicolons
-
-In Rust, semicolons help distinguish expressions from statements.
-
-Consider:
+A semicolon marks the end of an expression used as a statement. In a function or block, leaving the final expression without a semicolon lets that expression supply the block's value.
 
 ```rust
 fn calculate() -> i32 {
-    10 + 20
+    let base = 10;
+    base + 5
 }
 ```
 
-The final expression returns `30`.
-
-Now consider:
+`calculate` returns `15`. Adding a semicolon after `base + 5` would make the body evaluate to unit `()` instead, which would not match the declared return type `i32`.
 
 ```rust
 fn calculate() -> i32 {
-    10 + 20;
+    let base = 10;
+    base + 5;
 }
 ```
 
-This code does not compile. The semicolon turns the final expression into a statement, which evaluates to the unit value `()`.
+This version does not compile because the function promises an `i32` but its body produces `()`. A semicolon can therefore change the meaning of code, not just its appearance.
 
-However, the function declares that it must return `i32`. The return type therefore does not match.
+#### Blocks as expressions
 
-## 4.5 Block Expressions
-
-A block is a group of statements and an optional final expression enclosed in braces. Blocks can produce values.
-
-Example:
+Braces create a block. A block can contain statements followed by one final expression, and that expression becomes the value of the block:
 
 ```rust
 fn main() {
-    let result = {
-        let first = 10;
-        let second = 20;
-
-        first + second
+    let subtotal = {
+        let price = 12;
+        let quantity = 3;
+        price * quantity
     };
 
-    println!("Result: {result}");
+    // Output: Subtotal: 36
+    println!("Subtotal: {subtotal}");
 }
 ```
 
-The block produces `30`. The final expression becomes the block's value. This feature allows code to be organized into logical units while still producing results.
+The block evaluates to `36`, which is assigned to `subtotal`. The names `price` and `quantity` are local to that block and cannot be used after it ends.
 
-## 4.6 Expression-Oriented Programming
+> **Info**
+> An expression is not limited to arithmetic. Function calls, blocks, `if`, `match`, and `loop` can all produce values that surrounding code can use.
 
-Rust uses expressions extensively.
+## Conditional Logic
 
-For example, conditional expressions can return values directly.
+Conditional logic lets a program choose among paths based on information available at runtime. Rust provides `if` expressions for Boolean conditions and `match` expressions for comparing a value against patterns.
 
-```rust
-fn main() {
-    let score = 85;
+#### `if`, `else if`, and `else`
 
-    let result = if score >= 60 {
-        "Passed"
-    } else {
-        "Failed"
-    };
-
-    println!("{result}");
-}
-```
-
-The `if` expression produces either `"Passed"` or `"Failed"`. The resulting value is assigned to `result`. This approach often avoids unnecessary mutable variables.
-
-# Section 5: Conditional Control Flow
-
-## 5.1 What Is Control Flow?
-
-Control flow determines the order in which program instructions execute. Without control-flow constructs, a program would generally execute instructions sequentially.
-
-Conditional statements allow a program to make decisions based on conditions. Loops allow a program to repeat operations. Rust provides several control-flow constructs for these purposes.
-
-## 5.2 The `if` Expression
-
-The `if` expression executes a block of code when a condition evaluates to `true`.
-
-Example:
+An `if` expression evaluates a Boolean condition and runs the associated block when the condition is `true`. `else` supplies an alternative when it is `false`.
 
 ```rust
 fn main() {
-    let age = 25;
+    let age = 17;
 
     if age >= 18 {
-        println!("You are an adult.");
-    }
-}
-```
-
-The condition must evaluate to a Boolean value. Unlike some programming languages, Rust does not automatically convert integers or other values into Booleans.
-
-Invalid example:
-
-```rust
-fn main() {
-    let age = 25;
-
-    if age {
+        // Output if age >= 18: Adult
         println!("Adult");
-    }
-}
-```
-
-The compiler rejects this code because `age` is an integer rather than a Boolean expression.
-
-## 5.3 The `else` Expression
-
-The `else` branch executes when the `if` condition evaluates to `false`.
-
-Example:
-
-```rust
-fn main() {
-    let age = 16;
-
-    if age >= 18 {
-        println!("You are an adult.");
     } else {
-        println!("You are a minor.");
+        // Output: Not yet an adult
+        println!("Not yet an adult");
     }
 }
 ```
 
-Only one branch executes.
+Rust conditions must be Booleans. Unlike languages that treat numbers as true or false, Rust will not accept an integer such as `1` as a condition.
 
-## 5.4 The `else if` Expression
-
-Use `else if` when multiple conditions need to be evaluated.
-
-Example:
+Use `else if` when a decision has several ordered cases:
 
 ```rust
-fn main() {
-    let score = 85;
-
+fn grade(score: u8) -> &'static str {
     if score >= 90 {
-        println!("Grade: A");
+        "A"
     } else if score >= 80 {
-        println!("Grade: B");
+        "B"
     } else if score >= 70 {
-        println!("Grade: C");
+        "C"
     } else {
-        println!("Grade: F");
+        "Needs more practice"
     }
 }
 ```
 
-Rust evaluates the conditions in order. Once a condition evaluates to `true`, its corresponding block executes and the remaining branches are skipped.
+Conditions are checked from top to bottom. Once one is true, its block runs and later branches are skipped. Order the conditions so more specific or higher-priority cases are checked before broader ones.
 
-## 5.5 Nested Conditions
+#### `if` as an expression
 
-An `if` expression can contain another `if` expression.
-
-Example:
+An `if` expression can return a value to its surrounding code:
 
 ```rust
 fn main() {
-    let is_logged_in = true;
-    let is_admin = false;
+    let score = 76;
+    let outcome = if score >= 60 { "pass" } else { "review" };
 
-    if is_logged_in {
-        if is_admin {
-            println!("Administrator access granted.");
-        } else {
-            println!("Regular user access granted.");
-        }
-    } else {
-        println!("Please log in.");
+    // Output: Outcome: pass
+    println!("Outcome: {outcome}");
+}
+```
+
+Each branch must produce the same type, because the whole `if` expression has one type. If one branch returns `&str` and another returns an integer, Rust rejects the expression unless the types can be made compatible.
+
+This makes it natural to assign a decision's result directly to an immutable binding. It also avoids introducing mutable state when the value can be expressed by the branches themselves.
+
+#### Combining conditions
+
+Boolean expressions can be combined with `&&` (and), `||` (or), and `!` (not):
+
+```rust
+fn can_enter(age: u8, has_ticket: bool) -> bool {
+    age >= 18 && has_ticket
+}
+```
+
+The `&&` and `||` operators use short-circuit evaluation. For `&&`, Rust skips the right-hand side when the left side is false. For `||`, it skips the right-hand side when the left side is true. This is useful when the second condition should only be evaluated if the first condition permits it.
+
+Use parentheses when they make a compound condition easier to read. If a condition becomes difficult to understand, name parts of it or use a `match` or early-return structure rather than compressing many decisions into one line.
+
+## Pattern Matching with `match`
+
+The `match` expression compares a value against a set of patterns and evaluates the first matching arm. It can do more than test equality: patterns can describe ranges, alternatives, and the shape of compound values.
+
+#### Match arms and exhaustiveness
+
+Each arm consists of a pattern, `=>`, and an expression. The arms are separated by commas. Rust requires the patterns to cover every possible value of the matched type; this is called **exhaustiveness**.
+
+```rust
+fn describe_flag(flag: bool) -> &'static str {
+    match flag {
+        true => "enabled",
+        false => "disabled",
     }
 }
 ```
 
-Nested conditions are useful when a decision depends on multiple levels of logic.
-
-However, deeply nested conditions can make code difficult to read. Consider simplifying them when possible.
-
-## 5.6 Using `if` as an Expression
-
-Unlike a traditional statement-only conditional, Rust's `if` can return a value.
-
-Example:
+Both Boolean values are covered. For a number where only a few values are special, `_` can match everything not covered by earlier arms:
 
 ```rust
-fn main() {
-    let score = 85;
-
-    let status = if score >= 60 {
-        "Passed"
-    } else {
-        "Failed"
-    };
-
-    println!("{status}");
+fn describe_level(level: u8) -> &'static str {
+    match level {
+        0 => "off",
+        1 => "low",
+        2 => "high",
+        _ => "custom",
+    }
 }
 ```
 
-Both branches must produce compatible types.
+The compiler checks that a `match` is exhaustive. When matching an enum, this can alert you if the enum gains a new variant and the code needs another case. A wildcard is convenient when every other value truly has the same behavior, but explicitly naming cases can be clearer when each case matters.
 
-Invalid example:
+#### Alternatives and ranges
+
+The `|` operator combines patterns that should use the same arm. Inclusive ranges use `..=`:
 
 ```rust
-fn main() {
-    let score = 85;
-
-    let result = if score >= 60 {
-        "Passed"
-    } else {
-        0
-    };
-
-    println!("{result}");
+fn classify(character: char) -> &'static str {
+    match character {
+        'a'..='z' => "lowercase ASCII letter",
+        'A'..='Z' => "uppercase ASCII letter",
+        '0'..='9' => "ASCII digit",
+        ' ' | '\t' | '\n' => "whitespace",
+        _ => "another character",
+    }
 }
 ```
 
-The compiler rejects this because one branch returns `&str` while the other returns an integer.
+The example deliberately calls the letter and digit ranges ASCII. Rust's `char` supports Unicode scalar values, but these ranges do not classify every letter or digit in every writing system.
 
-**Best practice:** Use conditional expressions when a decision naturally produces a value. This can reduce unnecessary mutable state.
+#### `match` returns a value
 
-# Section 6: Looping
+Like `if`, `match` is an expression. All arms must produce compatible values:
 
-Loops allow a program to execute a block of code repeatedly.
+```rust
+fn label(day: u8) -> &'static str {
+    match day {
+        1 => "Monday",
+        2 => "Tuesday",
+        3 => "Wednesday",
+        _ => "Another day",
+    }
+}
+```
 
-Rust provides three primary loop constructs:
+The `match` expression's result becomes the function's return value. This is useful for converting one value into another, choosing a result based on an enum, and ensuring important cases are considered.
 
-1. `loop`
-2. `while`
-3. `for`
+#### Matching structured values
 
-Each construct serves a different purpose.
+Patterns can destructure tuples and other compound values. For example, a tuple can be matched by its shape and contents:
 
-## 6.1 The `loop` Construct
+```rust
+fn describe_point(point: (i32, i32)) -> &'static str {
+    match point {
+        (0, 0) => "origin",
+        (0, _) => "on the vertical axis",
+        (_, 0) => "on the horizontal axis",
+        _ => "somewhere else",
+    }
+}
+```
 
-The `loop` construct creates an unconditional loop. It continues executing until it is explicitly stopped.
+The underscore in `(0, _)` means that the second value is not needed in that arm. Pattern matching becomes especially useful with enums such as `Option<T>` and `Result<T, E>`, which are explained with error handling and data modeling in later chapters.
 
-Example:
+## Repetition with Loops
+
+Rust has three common loop expressions: `loop`, `while`, and `for`. They all repeat code, but they make different termination and iteration rules explicit.
+
+#### The `loop` expression
+
+`loop` repeats indefinitely unless control leaves it with `break`, a `return`, or another control-flow transfer such as a panic:
 
 ```rust
 fn main() {
+    let mut attempts = 0;
+
     loop {
-        println!("Running...");
-    }
-}
-```
+        attempts += 1;
+        // Output: Attempt 1, then Attempt 2, then Attempt 3
+        println!("Attempt {attempts}");
 
-This produces an infinite loop because no condition or break instruction stops execution.
-
-In practical programs, an unconditional loop should have a clear termination strategy.
-
-## 6.2 The `break` Keyword
-
-The `break` keyword terminates the nearest enclosing loop.
-
-Example:
-
-```rust
-fn main() {
-    let mut counter = 0;
-
-    loop {
-        counter += 1;
-
-        println!("Counter: {counter}");
-
-        if counter == 5 {
+        if attempts == 3 {
             break;
         }
     }
 }
 ```
 
-The loop stops when `counter` reaches five.
+Use `loop` when the stopping point is determined inside the loop body, such as repeatedly trying an operation until it succeeds or a limit is reached. An unconditional loop should have an understandable exit path or be intentionally long-running.
 
-## 6.3 The `continue` Keyword
+#### `break` and `continue`
 
-The `continue` keyword skips the remaining instructions in the current iteration and starts the next iteration.
-
-Example:
+`break` exits the innermost loop. `continue` skips the remaining statements in the current iteration and proceeds to the next iteration.
 
 ```rust
 fn main() {
-    let mut counter = 0;
-
-    loop {
-        counter += 1;
-
-        if counter == 3 {
+    for number in 1..=6 {
+        if number == 2 {
             continue;
         }
 
-        println!("{counter}");
-
-        if counter == 5 {
+        if number == 5 {
             break;
         }
+
+        // Output: 1, then 3, then 4 (each on its own line)
+        println!("{number}");
     }
 }
 ```
 
-Output:
+This prints `1`, `3`, and `4`: `continue` skips `2`, and `break` ends the loop before `5` is printed.
 
-```text
-1
-2
-4
-5
-```
+#### Returning a value from `loop`
 
-When `counter` equals three, the `println!` instruction is skipped.
-
-## 6.4 Returning Values from `loop`
-
-A `loop` can return a value using `break`.
-
-Example:
+An infinite `loop` can produce a value when a `break` expression includes one. This is useful when the loop searches or retries until it has a result:
 
 ```rust
 fn main() {
-    let mut counter = 0;
+    let mut candidate = 1;
 
-    let result = loop {
-        counter += 1;
-
-        if counter == 5 {
-            break counter * 2;
+    let first_even = loop {
+        if candidate % 2 == 0 {
+            break candidate;
         }
+
+        candidate += 1;
     };
 
-    println!("Result: {result}");
+    // Output: First even candidate: 2
+    println!("First even candidate: {first_even}");
 }
 ```
 
-Output:
+The value following `break` becomes the value of the `loop` expression. `while` and `for` loops do not return values in this way; use `loop` when a loop result is appropriate.
 
-```text
-Result: 10
-```
+#### The `while` loop
 
-The expression after `break` becomes the value returned by the loop. The result can be assigned to a variable. This is another example of Rust's expression-oriented design.
-
-## 6.5 The `while` Construct
-
-A `while` loop executes while its condition remains `true`.
-
-Example:
+`while` repeats as long as its condition is true. Rust checks the condition before each iteration:
 
 ```rust
 fn main() {
-    let mut counter = 1;
+    let mut remaining = 3;
 
-    while counter <= 5 {
-        println!("{counter}");
+    while remaining > 0 {
+        // Output: 3, then 2, then 1 (each on its own line)
+        println!("{remaining}");
+        remaining -= 1;
+    }
 
-        counter += 1;
+    // Output: Go!
+    println!("Go!");
+}
+```
+
+Use `while` when the condition itself determines whether another iteration should begin. Make sure something in the loop can eventually make the condition false, unless the loop is intentionally infinite.
+
+#### The `for` loop and iterators
+
+`for` takes values from an iterator and runs the body once for each value. It is the usual choice for iterating over a range or collection:
+
+```rust
+fn main() {
+    let readings = [18, 21, 19];
+
+    for reading in readings {
+        // Output: Reading: 18, then 21, then 19
+        println!("Reading: {reading}");
     }
 }
 ```
 
-The loop terminates when `counter` becomes greater than five. Unlike `loop`, a `while` loop checks its condition before each iteration.
-
-Use `while` when repetition depends on a Boolean condition.
-
-## 6.6 The `for` Construct
-
-A `for` loop iterates over an iterator. It is commonly used to iterate over ranges, arrays, and collections.
-
-Example:
+The range `1..5` includes `1` and excludes `5`; `1..=5` includes both endpoints. A reverse range can be iterated with `.rev()`:
 
 ```rust
-fn main() {
-    for number in 1..6 {
-        println!("{number}");
-    }
+for number in (1..=3).rev() {
+    // Output: 3, then 2, then 1 (each on its own line)
+    println!("{number}");
 }
 ```
 
-Output:
+A `for` loop avoids manual index bookkeeping in many cases. When you need the position as well as each item, iterator adapters such as `.enumerate()` can provide both. Iterators are covered in more detail later.
 
-```text
-1
-2
-3
-4
-5
-```
+#### Labels for nested loops
 
-The range `1..6` includes the starting value but excludes the ending value.
-
-## 6.7 Inclusive Ranges
-
-Rust provides inclusive range syntax using `..=`.
-
-Example:
+By default, `break` and `continue` affect the innermost loop. A label lets them target an enclosing loop:
 
 ```rust
 fn main() {
-    for number in 1..=5 {
-        println!("{number}");
-    }
-}
-```
-
-Output:
-
-```text
-1
-2
-3
-4
-5
-```
-
-Comparison:
-
-| **Syntax** | **Behavior**  |
-| ---------- | ------------- |
-| `1..5`     | 1, 2, 3, 4    |
-| `1..=5`    | 1, 2, 3, 4, 5 |
-
-## 6.8 Iterating Over Arrays
-
-A `for` loop can iterate directly over an array.
-
-Example:
-
-```rust
-fn main() {
-    let numbers = [10, 20, 30, 40, 50];
-
-    for number in numbers {
-        println!("{number}");
-    }
-}
-```
-
-This is generally preferable to manually managing array indices. It is more concise and avoids unnecessary indexing.
-
-When you need to iterate over references instead of taking values from a collection, use an appropriate iterator such as `.iter()`.
-
-Example:
-
-```rust
-fn main() {
-    let numbers = [10, 20, 30];
-
-    for number in numbers.iter() {
-        println!("{number}");
-    }
-}
-```
-
-The iterator produces references to the elements. A deeper explanation of iterators will be covered in Chapter 11.
-
-## 6.9 Choosing the Appropriate Loop
-
-| **Loop** | **Typical use**                                       |
-| -------- | ----------------------------------------------------- |
-| `loop`   | Repetition that continues until explicitly terminated |
-| `while`  | Repetition controlled by a Boolean condition          |
-| `for`    | Iteration over ranges, arrays, and collections        |
-
-**Best practice:** Prefer `for` when iterating over a collection or range. Use `while` when repetition depends on a condition. Use `loop` when the termination condition is handled explicitly inside the loop.
-
-# Section 7: Nested Loops and Loop Control
-
-## 7.1 What Are Nested Loops?
-
-A nested loop is a loop placed inside another loop.
-
-Example:
-
-```rust
-fn main() {
-    for row in 1..=3 {
-        for column in 1..=3 {
-            println!("Row: {row}, Column: {column}");
-        }
-    }
-}
-```
-
-The inner loop completes all its iterations for each iteration of the outer loop.
-
-Nested loops are useful for:
-
-- Working with two-dimensional data.
-- Generating combinations.
-- Processing matrices.
-- Building simple grid-based structures.
-
-## 7.2 Breaking Out of Nested Loops
-
-By default, `break` terminates only the nearest enclosing loop.
-
-Example:
-
-```rust
-fn main() {
-    for row in 1..=3 {
-        for column in 1..=3 {
-            if column == 2 {
-                break;
-            }
-
-            println!("Row: {row}, Column: {column}");
-        }
-    }
-}
-```
-
-The inner loop stops whenever `column` equals two, but the outer loop continues.
-
-## 7.3 Labeled Loops
-
-Rust supports loop labels that allow control-flow statements to target a specific loop.
-
-Example:
-
-```rust
-fn main() {
-    'outer: for row in 1..=3 {
+    'rows: for row in 1..=3 {
         for column in 1..=3 {
             if row == 2 && column == 2 {
-                break 'outer;
+                break 'rows;
             }
 
-            println!("Row: {row}, Column: {column}");
+            // Output: row 1, column 1 through row 1, column 3, then row 2,
+            //          column 1
+            println!("row {row}, column {column}");
         }
     }
 }
 ```
 
-The label `'outer` identifies the outer loop. The statement `break 'outer` terminates that specific loop, including the nested loop inside it.
+The label `'rows` is attached to the outer loop, and `break 'rows` exits it from inside the nested loop. Labeled `continue` can similarly continue a chosen enclosing loop. Labels are most useful when nested control flow genuinely requires them; a helper function or a different data structure can sometimes make the intent clearer.
 
-Labeled loops can also be used with `continue`. They are particularly useful when nested loops need explicit control over which loop should be terminated or continued.
+> **Tip**
+> Prefer `for` when processing every item in a range or collection. It keeps the relationship between the loop and the items explicit and avoids maintaining an index by hand.
 
-# Section 8: Pattern Matching with `match`
+## Concise Pattern Conditionals
 
-Pattern matching is a powerful feature in Rust.
+`match` is appropriate when several cases matter. When a program only needs one pattern, Rust also provides `if let` and `let else`.
 
-It allows a program to compare a value against multiple patterns and execute the corresponding branch.
+#### `if let`
 
-The `match` construct is an expression.
-
-## 8.1 What Is Pattern Matching?
-
-Pattern matching is a mechanism for comparing a value against a set of possible patterns.
-
-Example:
+`if let` runs a block when a value matches one pattern, and optionally runs an `else` block otherwise. It is often used with `Option<T>` and `Result<T, E>`:
 
 ```rust
 fn main() {
-    let number = 2;
-
-    match number {
-        1 => println!("One"),
-        2 => println!("Two"),
-        3 => println!("Three"),
-        _ => println!("Other number"),
-    }
-}
-```
-
-Output:
-
-```text
-Two
-```
-
-The compiler evaluates the patterns and executes the branch that matches the value.
-
-## 8.2 The `match` Syntax
-
-General syntax:
-
-```rust
-match value {
-    pattern_1 => expression_1,
-    pattern_2 => expression_2,
-    pattern_3 => expression_3,
-    _ => default_expression,
-}
-```
-
-Each match arm contains:
-
-- A pattern.
-- The `=>` operator.
-- An expression to execute when the pattern matches.
-
-Match arms are separated by commas.
-
-## 8.3 Matching Multiple Values
-
-You can match multiple values in one arm using the `|` operator.
-
-Example:
-
-```rust
-fn main() {
-    let number = 2;
-
-    match number {
-        1 | 2 | 3 => println!("Small number"),
-        4 | 5 | 6 => println!("Medium number"),
-        _ => println!("Other number"),
-    }
-}
-```
-
-This is useful when multiple patterns should produce the same result.
-
-## 8.4 The Wildcard Pattern
-
-The underscore `_` is a wildcard pattern. It matches any value that has not already been matched by previous arms.
-
-Example:
-
-```rust
-fn main() {
-    let number = 100;
-
-    match number {
-        1 => println!("One"),
-        2 => println!("Two"),
-        _ => println!("Unknown number"),
-    }
-}
-```
-
-The wildcard is commonly used as a fallback branch.
-
-## 8.5 Exhaustive Matching
-
-Rust requires `match` expressions to account for every possible value. This property is called exhaustive matching.
-
-For example:
-
-```rust
-fn main() {
-    let active = true;
-
-    match active {
-        true => println!("Active"),
-        false => println!("Inactive"),
-    }
-}
-```
-
-Both possible Boolean values are handled.
-
-The following code is invalid:
-
-```rust
-fn main() {
-    let active = true;
-
-    match active {
-        true => println!("Active"),
-    }
-}
-```
-
-The compiler rejects it because the `false` case is not covered. You can use `_` to handle remaining possibilities.
-
-Exhaustive matching helps prevent unhandled cases when working with complex data types, especially enums.
-
-## 8.6 `match` as an Expression
-
-A `match` expression can produce a value.
-
-Example:
-
-```rust
-fn main() {
-    let number = 2;
-
-    let description = match number {
-        1 => "One",
-        2 => "Two",
-        3 => "Three",
-        _ => "Other",
-    };
-
-    println!("{description}");
-}
-```
-
-Each arm returns a string slice. All arms must produce compatible types because the entire `match` expression must have one resulting type.
-
-## 8.7 Matching Ranges
-
-Rust supports range patterns.
-
-Example:
-
-```rust
-fn main() {
-    let score = 85;
-
-    match score {
-        90..=100 => println!("Grade: A"),
-        80..=89 => println!("Grade: B"),
-        70..=79 => println!("Grade: C"),
-        _ => println!("Grade: F"),
-    }
-}
-```
-
-The `..=` syntax creates an inclusive range pattern. Range patterns are useful when matching groups of numeric or character values.
-
-## 8.8 Matching Characters
-
-`match` can also work with characters.
-
-Example:
-
-```rust
-fn main() {
-    let character = 'A';
-
-    match character {
-        'A'..='Z' => println!("Uppercase letter"),
-        'a'..='z' => println!("Lowercase letter"),
-        '0'..='9' => println!("Digit"),
-        _ => println!("Other character"),
-    }
-}
-```
-
-This demonstrates how pattern matching can simplify conditional logic.
-
-# Section 9: Conditional Matching with `if let`
-
-Rust provides `if let` as a shorter way to handle a specific pattern. It is particularly useful when you only care about one possible matching case.
-
-## 9.1 Understanding `if let`
-
-Consider:
-
-```rust
-fn main() {
-    let number = Some(5);
-
-    match number {
-        Some(value) => println!("Value: {value}"),
-        _ => (),
-    }
-}
-```
-
-This uses `match` to handle one pattern while ignoring everything else. The same logic can be expressed using `if let`.
-
-```rust
-fn main() {
-    let number = Some(5);
-
-    if let Some(value) = number {
-        println!("Value: {value}");
-    }
-}
-```
-
-The `if let` expression executes its block when the pattern matches. In this example, `Some(value)` matches the value contained inside `Some(5)`.
-
-The `Option` type will be explained in detail in Chapter 7.
-
-## 9.2 `if let` with `else`
-
-You can also handle the case where the pattern does not match.
-
-Example:
-
-```rust
-fn main() {
-    let number = Some(5);
-
-    if let Some(value) = number {
-        println!("Value: {value}");
+    let favorite: Option<&str> = Some("tea");
+
+    if let Some(drink) = favorite {
+        // Output: Favorite drink: tea
+        println!("Favorite drink: {drink}");
     } else {
-        println!("No value available");
+        // Output if favorite is None: No favorite drink recorded
+        println!("No favorite drink recorded");
     }
 }
 ```
 
-The `else` branch executes when the pattern does not match.
+This focuses on the `Some` case while retaining an optional fallback. A `match` is often clearer when each possible variant needs distinct handling or when exhaustive coverage is important.
 
-## 9.3 `if let` vs `match`
+#### `let else` for early exits
 
-| **Feature**                                                     | **if let**                         | **match**                                  |
-| --------------------------------------------------------------- | ---------------------------------- | ------------------------------------------ |
-| Purpose                                                         | Handle a specific pattern          | Handle multiple patterns                   |
-| Exhaustiveness                                                  | No                                 | Yes                                        |
-| Syntax                                                          | More concise for one relevant case | More explicit                              |
-| Best use                                                        | One pattern with optional fallback | Multiple cases requiring explicit handling |
-| Use `if let` when you only need to handle one specific pattern. |
-
-Use `match` when several possible cases need to be handled explicitly.
-
-## 9.4 Introducing `let else`
-
-Rust also provides `let else`, which is useful when a function or block needs to extract a value and exit early if the pattern does not match.
-
-Example:
+`let else` extracts a value that matches a pattern and sends nonmatching cases through an `else` block. That block must diverge, meaning it must not continue normally; common exits include `return`, `break`, or a call that never returns.
 
 ```rust
-fn process_user(user: Option<&str>) {
+fn print_username(user: Option<&str>) {
     let Some(username) = user else {
-        println!("No username provided");
+        // Output if user is None: No username was provided
+        println!("No username was provided");
         return;
     };
 
+    // Output for Some("Mira"): Username: Mira
     println!("Username: {username}");
 }
-
-fn main() {
-    process_user(Some("Jesky"));
-    process_user(None);
-}
 ```
 
-The `let else` construct requires the `else` branch to diverge, meaning it must not continue normally into the following statements.
+The successful path continues with `username` available. The missing-value path exits the function. This is useful for validating inputs near the beginning of a function and avoiding deeply nested code. `Option` and `Result`, including how to choose an appropriate error response, are studied later.
 
-It is useful for early validation and extracting values from patterns. We will revisit `let else` when studying `Option`, `Result`, and error handling.
+## Applying Functions and Control Flow Well
 
-# Section 10: Best Practices
+Functions and control flow are tools for making a program's intent clear. A few habits help keep that intent visible:
 
-The following practices should guide your Rust development.
+- Give functions names that describe their work and parameters that describe their inputs.
+- Keep functions focused, and use return values when callers need a result.
+- Use a final expression for ordinary return values; reserve explicit `return` for clear early exits.
+- Use `if` for Boolean decisions and `match` when distinct cases should be considered explicitly.
+- Keep match arms exhaustive; use `_` only when all remaining cases truly share behavior.
+- Choose `for`, `while`, or `loop` according to how iteration ends or what is being traversed.
+- Prefer iterator-based loops over manual indexing when processing collection elements.
+- Keep nested conditions and loops understandable; extract a helper function when it clarifies the task.
 
-## 10.1 Keep Functions Focused
+## Chapter Summary
 
-A function should have a clear responsibility.
+- Functions define reusable operations, take typed parameters, and can return values to their callers.
+- A function's final expression is returned when it has no semicolon; a function without another declared return type returns unit `()`.
+- Statements perform actions without producing values, while expressions evaluate to values. Blocks, `if`, `match`, and `loop` can be expressions.
+- `if` conditions must be Booleans, and all value-producing branches must have compatible types.
+- `match` compares a value against patterns and must cover every possible case.
+- `if let` focuses on one relevant pattern; `let else` handles a nonmatching pattern by taking a required early exit.
+- `loop` repeats until explicitly exited, `while` repeats while a condition is true, and `for` iterates over an iterator.
+- `break` exits a loop, `continue` skips to its next iteration, and labels let nested loops target an outer loop.
 
-Prefer smaller functions that perform well-defined tasks instead of large functions containing unrelated operations.
+## Review Questions
 
-## 10.2 Use Descriptive Function Names
+1. What is the difference between a function parameter and an argument?
+2. How does a function return its final expression, and what does a semicolon change?
+3. What does the unit type `()` represent?
+4. What is the difference between a statement and an expression?
+5. What type must an `if` condition produce, and what must be true of the branches when `if` returns a value?
+6. What does exhaustive matching mean, and when is `_` useful?
+7. How do `if let` and `let else` differ in how they handle a pattern that does not match?
+8. When would you choose `loop`, `while`, or `for`?
+9. What do `break` and `continue` do, and how can a label change their target?
 
-Prefer:
+## Answer Key
 
-```rust
-fn calculate_total_price() {}
-```
+1. A parameter is declared in a function signature; an argument is the value supplied for it at a call.
+2. The function's final expression, written without a semicolon, becomes its return value. Adding a semicolon makes it a statement and the body then produces unit instead of that expression's value.
+3. Unit represents the absence of a meaningful value. It is the return type of functions that do not declare another return type.
+4. A statement performs an action without producing a value. An expression evaluates to a value that can be used by surrounding code.
+5. An `if` condition must be `bool`. If the whole `if` produces a value, its branches must produce compatible types.
+6. Exhaustive matching means every possible value is covered by an arm. `_` is useful as a catch-all when all otherwise-unmatched values should behave the same way.
+7. `if let` may simply skip its block or run an `else` block. `let else` requires the nonmatching branch to exit or otherwise diverge, then makes the extracted value available on the continuing path.
+8. Use `loop` for repetition with explicit exits, `while` when a Boolean condition controls repetition, and `for` to process values from an iterator.
+9. `break` exits a loop, while `continue` begins its next iteration. A loop label lets either operation target a specific enclosing loop rather than only the innermost one.
 
-Instead of:
+## Sources
 
-```rust
-fn calc() {}
-```
-
-Function names should communicate their purpose.
-
-## 10.3 Prefer Expressions When Appropriate
-
-Rust's expression-oriented design can help reduce unnecessary mutable variables.
-
-Prefer:
-
-```rust
-let status = if score >= 60 {
-    "Passed"
-} else {
-    "Failed"
-};
-```
-
-Instead of introducing a mutable variable and assigning it in multiple branches without a good reason.
-
-## 10.4 Choose the Appropriate Loop
-
-Use:
-
-- `for` for iterating over ranges and collections.
-- `while` for condition-based repetition.
-- `loop` for explicit unconditional repetition.
-
-Avoid manually implementing iteration when Rust already provides an appropriate iterator.
-
-## 10.5 Avoid Deeply Nested Conditions
-
-Deeply nested conditional logic can become difficult to maintain.
-
-Consider using:
-
-- Early returns.
-- Combined Boolean conditions.
-- `match`.
-- `if let`.
-
-Choose the approach that communicates the logic most clearly.
-
-## 10.6 Prefer `match` for Explicit Case Handling
-
-Use `match` when multiple possibilities need to be handled. Its exhaustive checking helps prevent missing cases.
-
-## 10.7 Avoid Unnecessary Complexity
-
-Do not use advanced control-flow constructs simply because they exist. Prefer straightforward code that clearly communicates the intended behavior.
-
-## References
-
-Use the official Rust documentation as the primary reference.
-
-1. [The Rust Programming Language: Functions](https://doc.rust-lang.org/book/ch03-03-how-functions-work.html)
-2. [The Rust Programming Language: Comments](https://doc.rust-lang.org/book/ch03-04-comments.html)
-3. [The Rust Programming Language: Control Flow](https://doc.rust-lang.org/book/ch03-05-control-flow.html)
-4. [The Rust Reference: Functions](https://doc.rust-lang.org/reference/items/functions.html)
-5. [The Rust Reference: Expressions](https://doc.rust-lang.org/reference/expressions.html)
-6. [The Rust Reference: Patterns](https://doc.rust-lang.org/reference/patterns.html)
-7. [The Rust Reference: Loops](https://doc.rust-lang.org/reference/expressions/loop-expr.html)
+- [The Rust Programming Language: Functions](https://doc.rust-lang.org/book/ch03-03-how-functions-work.html)
+- [The Rust Programming Language: Control Flow](https://doc.rust-lang.org/book/ch03-05-control-flow.html)
+- [The Rust Reference: Function items](https://doc.rust-lang.org/reference/items/functions.html)
+- [The Rust Reference: Expressions](https://doc.rust-lang.org/reference/expressions.html)
+- [The Rust Reference: If and if let expressions](https://doc.rust-lang.org/reference/expressions/if-expr.html)
+- [The Rust Reference: Match expressions](https://doc.rust-lang.org/reference/expressions/match-expr.html)
+- [The Rust Reference: Patterns](https://doc.rust-lang.org/reference/patterns.html)
+- [The Rust Reference: Loops and other breakable expressions](https://doc.rust-lang.org/reference/expressions/loop-expr.html)
