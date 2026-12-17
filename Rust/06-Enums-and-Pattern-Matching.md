@@ -94,11 +94,10 @@ set of allowed cases explicit, so a function receiving a `Message` knows all
 the forms it may need to consider.
 
 > **Analogy**
-Think of an enum as a parcel with a label chosen from a fixed set. The label
-identifies what kind of contents are inside, and each label can specify its
-own contents. A `Write` parcel contains text, while a `Quit` parcel contains
-nothing extra.
-> 
+> Think of an enum as a parcel with a label chosen from a fixed set. The label
+> identifies what kind of contents are inside, and each label can specify its
+> own contents. A `Write` parcel contains text, while a `Quit` parcel contains
+> nothing extra.
 
 #### Constructing values
 
@@ -220,10 +219,9 @@ When each case matters to the meaning of the code, naming every variant makes
 changes easier to review.
 
 > **Watch out**
-A wildcard can make a match stay compilable when a new enum variant is added.
-Use it when treating all remaining cases alike is intentional; otherwise,
-list the variants so the compiler can help find code that needs revision.
-> 
+> A wildcard can make a match stay compilable when a new enum variant is added.
+> Use it when treating all remaining cases alike is intentional; otherwise,
+> list the variants so the compiler can help find code that needs revision.
 
 #### Matching and binding payloads
 
@@ -384,10 +382,9 @@ Here, `map` transforms the borrowed string into its length when it is present;
 to decide what absence means for the application.
 
 > **Tip**
-Use `Option<T>` when a value may be present or absent and absence is an
-expected outcome. Let the type communicate that callers must consider both
-possibilities.
-> 
+> Use `Option<T>` when a value may be present or absent and absence is an
+> expected outcome. Let the type communicate that callers must consider both
+> possibilities.
 
 #### Why Rust does not use null for ordinary optional values
 
@@ -555,12 +552,12 @@ combinations that independent booleans might permit.
 
 ## Sources
 
-- The Rust Programming Language: Enums and Pattern Matching
-- The Rust Programming Language: Defining an Enum
-- The Rust Programming Language: The `match` Control Flow Construct
-- The Rust Programming Language: Concise Control Flow with `if let`
-- The Rust Programming Language: Recoverable Errors with `Result`
-- Rust Standard Library: `Option<T>`
-- Rust Standard Library: `Result<T, E>`
-- The Rust Reference: Enumerations
-- The Rust Reference: Patterns
+- [The Rust Programming Language: Enums and Pattern Matching](https://doc.rust-lang.org/book/ch06-00-enums.html)
+- [The Rust Programming Language: Defining an Enum](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)
+- [The Rust Programming Language: The `match` Control Flow Construct](https://doc.rust-lang.org/book/ch06-02-match.html)
+- [The Rust Programming Language: Concise Control Flow with `if let`](https://doc.rust-lang.org/book/ch06-03-if-let.html)
+- [The Rust Programming Language: Recoverable Errors with `Result`](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)
+- [Rust Standard Library: `Option<T>`](https://doc.rust-lang.org/std/option/enum.Option.html)
+- [Rust Standard Library: `Result<T, E>`](https://doc.rust-lang.org/std/result/enum.Result.html)
+- [The Rust Reference: Enumerations](https://doc.rust-lang.org/reference/items/enumerations.html)
+- [The Rust Reference: Patterns](https://doc.rust-lang.org/reference/patterns.html)
