@@ -40,6 +40,29 @@ Aliases can be useful for complex callback types, nested generic types, and
 common result types. Name them according to the meaning they add, rather
 than using aliases only to obscure what a type is.
 
+#### Newtypes create a distinct type
+
+When two values share the same underlying representation but have different
+meanings, a tuple struct can give one meaning its own type:
+
+```rust
+struct UserId(u64);
+
+fn load_user(id: UserId) -> String {
+    format!("user {}", id.0)
+}
+
+let id = UserId(42);
+assert_eq!(load_user(id), "user 42");
+```
+
+Unlike an alias, `UserId` cannot be substituted with an arbitrary `u64`
+without explicitly constructing or extracting the wrapper. This lets
+function signatures prevent accidental mixing of values that happen to
+share a primitive type. Newtypes can also hide the representation behind
+private fields and a deliberate public API; see the chapter on advanced
+traits for how they interact with trait implementations and coherence rules.
+
 ## The Never Type
 
 The never type is written `!`. It represents computations that do not
@@ -131,6 +154,16 @@ be passed to a generic function that expects an `Fn`-like parameter. This
 makes generic closure bounds more flexible than a parameter restricted to
 `fn` when capturing behavior may be useful.
 
+Named functions and enum variant constructors can often be used directly
+where a function pointer or closure is expected. For example, `Some` is a
+constructor function, so it can turn each item in an iterator into an
+`Option` without writing a wrapper closure:
+
+```rust
+let values: Vec<Option<i32>> = (1..=3).map(Some).collect();
+assert_eq!(values, vec![Some(1), Some(2), Some(3)]);
+```
+
 ## Returning Closures
 
 Each closure has its own compiler-generated type. A function that returns
@@ -200,6 +233,20 @@ expansion, `$(+ $value)*` repeats the addition for each captured expression.
 The optional trailing comma `$(,)?` permits calls with or without a comma
 after the final item.
 
+The repetition operators express different cardinalities: `*` means zero
+or more matches, `+` means one or more, and `?` means zero or one. A
+declarative macro can also contain multiple matcher/transcriber rules; the
+macro expander tries them in order and uses the first matching rule. The
+fragment specifier matters: `expr` captures a Rust expression, while
+specifiers such as `ident`, `ty`, and `item` capture other categories of
+syntax.
+
+Declarative macros have mixed-site hygiene. Some names introduced by a
+macro are kept distinct from names at the call site, but paths referenced
+by the expansion can depend on the caller's scope. Exported macros commonly
+use the special `$crate` metavariable for paths back to their defining
+crate, so they continue to work when invoked from another crate.
+
 Macros can accept and generate syntax in ways ordinary functions cannot,
 such as a variable number of arguments or items whose syntax is not yet a
 value. They are expanded during compilation, not called at runtime like
@@ -247,6 +294,8 @@ repetition, or making a caller's valid actions clearer.
 ## Chapter Summary
 
 - Type aliases create alternate names but do not create distinct types.
+- Newtypes create distinct type identities around existing representations,
+  which can prevent accidental mixing and hide implementation details.
 - The never type `!` represents expressions that do not return normally and
   can coerce into other types in control-flow expressions.
 - Dynamically sized types such as `str`, `[T]`, and `dyn Trait` are used
@@ -257,6 +306,9 @@ repetition, or making a caller's valid actions clearer.
   represent multiple closure types behind a common interface.
 - Declarative macros match and expand syntax; procedural macros operate on
   token streams to generate or transform code.
+- In `macro_rules!`, fragment specifiers describe captured syntax, repetition
+  operators control how often it appears, and `$crate` helps exported macros
+  refer to their defining crate.
 - Choose the simplest abstraction that expresses the behavior and
   guarantees the API needs.
 
@@ -272,6 +324,9 @@ repetition, or making a caller's valid actions clearer.
 7. What does `macro_rules!` do with matcher and transcriber patterns?
 8. Name the three common forms of procedural macro.
 9. When is a function generally preferable to a macro?
+10. How does a newtype differ from a type alias?
+11. What do `*`, `+`, and `?` mean in macro repetition?
+12. Why might an exported declarative macro use `$crate`?
 
 ## Answer Key
 
@@ -292,6 +347,11 @@ repetition, or making a caller's valid actions clearer.
 8. Derive macros, attribute macros, and function-like procedural macros.
 9. When the behavior is ordinary runtime logic that can be expressed with
    a normal function signature and does not need syntax generation.
+10. A newtype is a distinct type that must be explicitly constructed or
+    converted; an alias is only another name for the same type.
+11. Zero or more, one or more, and zero or one repetitions, respectively.
+12. It refers to the crate where the macro was defined, avoiding reliance on
+    how the caller has imported or named that crate.
 
 ## Sources
 
