@@ -29,6 +29,13 @@ scope where it is defined. Rust infers closure parameter and return types
 from how the closure is used, though parameter types can be written when
 clarity or a type requirement calls for them.
 
+Although parameter types are often inferred, each closure expression has
+one concrete type for its parameters and return value. The compiler infers
+those types from context or from the first use that requires them; the same
+closure value cannot be called with unrelated argument types as if it were
+a generic function. A generic function can express that behavior when it
+needs to accept multiple types.
+
 ```rust
 let multiply = |left: i32, right: i32| -> i32 { left * right };
 
@@ -126,6 +133,11 @@ assert_eq!(values_iter.next(), None);
 `next` takes `&mut self` because advancing an iterator changes its internal
 state. Iterators are often consumed indirectly by a `for` loop or by
 iterator methods, so most code does not need to call `next` manually.
+An iterator is not required to remain finished after returning `None`:
+unless it also implements `FusedIterator`, a later call could return
+`Some` again. Most standard iterators do not resume after exhaustion, but
+code that needs this guarantee can use the `FusedIterator` trait or stop
+calling `next` after the first `None`.
 
 #### Iterating over collections
 
@@ -177,10 +189,12 @@ assert_eq!(doubled_evens, vec![4, 8, 12]);
 
 Here, `iter()` yields references to the array elements. `copied()` turns
 references to `i32` values into copied `i32`s, after which the closure
-operates on integers. `collect()` consumes the iterator and builds a
-collection. The destination type is specified so Rust knows which kind of
-collection to construct; it can also be written as a type annotation on the
-variable.
+passed to `filter` receives a shared reference to each item (`&i32`), because
+`filter` checks items without taking them out of its input iterator. The
+following `map` closure receives the retained `i32` values. `collect()`
+consumes the iterator and builds a collection. The destination type is
+specified so Rust knows which kind of collection to construct; it can also
+be written as a type annotation on the variable.
 
 Other common adapters include `filter_map`, which filters and transforms in
 one step, `take`, which limits the number of values, and `enumerate`, which
