@@ -292,13 +292,13 @@ The function returns a slice into the input text; it does not allocate a new `St
 A reference is **dangling** if it points to data that no longer exists. Safe Rust prevents a reference from outliving its referent. A function cannot return a reference to a local value that will be dropped when the function returns.
 
 ```rust
-fn invalid_reference() -> &String {
+fn invalid_reference<'a>() -> &'a String {
     let message = String::from("temporary");
     &message
 }
 ```
 
-This function does not compile: `message` is dropped at the end of the function, so the returned reference would have no valid value to refer to. Return an owned `String` instead if the caller needs to keep the data:
+This function does not compile: `message` is dropped at the end of the function, so the returned reference would have no valid value to refer to. Writing `'a` states a lifetime requirement but does not make the local value live longer. Return an owned `String` instead if the caller needs to keep the data:
 
 ```rust
 fn make_message() -> String {
