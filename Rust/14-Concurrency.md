@@ -68,31 +68,10 @@ contain non-static borrows that might expire too early.
 When a thread only needs to borrow data temporarily, `thread::scope` allows
 threads to borrow from the calling stack. The scope waits for its spawned
 threads to finish before returning, so those borrows cannot outlive their
-owners:
-
-```rust
-use std::thread;
-
-let numbers = [1, 2, 3];
-let mut total = 0;
-
-thread::scope(|scope| {
-    scope.spawn(|| {
-        total += numbers[0];
-    });
-    scope.spawn(|| {
-        total += numbers[1] + numbers[2];
-    });
-});
-
-assert_eq!(total, 6);
-```
-
-If two scoped threads both tried to mutate `total`, the program would be
-rejected because they would hold conflicting mutable borrows at the same
-time. Scoping makes borrowed data live long enough, but it does not relax
-Rust's aliasing rules. A safe approach is to have each thread return a
-partial result and combine the results after joining:
+owners. Scoping makes borrowed data live long enough, but it does not relax
+Rust's aliasing rules: two threads cannot hold conflicting mutable borrows
+of the same value. A safe approach is to have each thread return a partial
+result and combine the results after joining:
 
 ```rust
 use std::thread;
