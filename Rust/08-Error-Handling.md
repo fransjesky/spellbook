@@ -113,6 +113,32 @@ conditional. Matching the `Result` forces the code to consider success and
 failure. The `_file` binding intentionally keeps the opened file alive through
 the success arm, even though this example only reports that it opened.
 
+#### Responding to a specific error kind
+
+An error value can carry information about why an operation failed. For
+filesystem operations, `io::Error::kind()` returns an `ErrorKind` that can
+distinguish a missing file from other failures. This lets a function recover
+from one expected case while returning other errors to its caller:
+
+```rust
+use std::fs::File;
+use std::io::{self, ErrorKind};
+
+fn open_or_create(path: &str) -> io::Result<File> {
+    match File::open(path) {
+        Ok(file) => Ok(file),
+        Err(error) if error.kind() == ErrorKind::NotFound => File::create(path),
+        Err(error) => Err(error),
+    }
+}
+```
+
+If opening succeeds, the existing file handle is returned. If it fails because
+the file was not found, the function attempts to create it. A creation failure
+or any other opening error is returned unchanged, allowing the caller to
+decide how to respond. Recovery should be limited to failures for which the
+function has a clear, safe action.
+
 #### The `if let` form
 
 When only one result variant needs a special action and the other can use a
