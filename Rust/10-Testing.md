@@ -119,7 +119,7 @@ require part of the panic message:
 
 ```rust
 #[test]
-#[should_panic(expected = "index out of range")]
+#[should_panic(expected = "index out of bounds")]
 fn invalid_index_panics() {
     let values = [4, 8, 12];
     let _value = values[9];
