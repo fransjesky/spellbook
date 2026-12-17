@@ -148,12 +148,40 @@ Shared ownership should be chosen only when the ownership graph calls for it.
 It can make lifetimes easier to express, but reference counting has runtime
 cost and can keep values alive longer than expected.
 
-## `RefCell<T>`: Runtime Borrow Checking
+## `Cell<T>` and `RefCell<T>`: Interior Mutability
+
+Interior mutability lets a type update part of its state through a shared
+reference while preserving Rust's aliasing guarantees. The standard library
+provides two common tools for single-threaded interior mutability: `Cell<T>` and
+`RefCell<T>`. They are not replacements for ordinary mutable references;
+they are useful when an API must expose shared access while controlling
+mutation internally.
+
+`Cell<T>` replaces or retrieves its contained value through shared access,
+without creating a reference to that value. Its `get` method copies the
+value and therefore requires `T: Copy`; `set` and `replace` also work with
+non-`Copy` values by moving values in or out. This makes `Cell` a simple
+choice for small values when callers do not need to borrow the inner value:
+
+```rust
+use std::cell::Cell;
+
+let visits = Cell::new(0);
+visits.set(visits.get() + 1);
+
+assert_eq!(visits.get(), 1);
+```
+
+Use `RefCell<T>` when code needs to borrow the contained value, especially
+when it needs mutable access to a non-`Copy` value through a shared
+reference. It enforces the borrowing rules at runtime rather than compile
+time.
 
 `RefCell<T>` provides interior mutability: code can mutate its contained
 value through a shared reference to the `RefCell`. Unlike ordinary Rust
 borrowing, which is checked at compile time, `RefCell` checks its borrowing
-rules at runtime.
+rules at runtime. The returned guards track the active borrow and release it
+when dropped, so their lifetimes determine how long a borrow conflict lasts.
 
 At any one time, a `RefCell<T>` permits either multiple immutable borrows or
 one mutable borrow, but not both. The methods `borrow` and `borrow_mut`
@@ -177,9 +205,12 @@ immutable borrow is permitted. Holding a `Ref` or `RefMut` for longer keeps
 that runtime borrow active. As with compile-time borrowing, scope guards
 carefully to avoid overlapping access.
 
-`RefCell<T>` is single-threaded. Its runtime checks do not provide thread
-synchronization. For shared mutation across threads, use synchronization
-types such as `Mutex<T>` or `RwLock<T>` as appropriate.
+`Cell<T>` and `RefCell<T>` do not implement `Sync`, so they cannot be used
+for concurrent shared access across threads. They can be moved between
+threads when their contents meet the relevant `Send` bounds, but moving a
+value is different from sharing it concurrently. For shared mutation across
+threads, use synchronization types such as `Mutex<T>` or `RwLock<T>` as
+appropriate.
 
 ## Combining `Rc<T>` and `RefCell<T>`
 
@@ -217,6 +248,11 @@ returns `None` if the value has already been dropped. Weak references are
 useful for back-links in tree or graph structures, where child nodes can
 refer to parents without keeping the parent alive.
 
+When the last strong `Rc<T>` is dropped, the inner value is dropped even if
+`Weak<T>` handles remain. Those weak handles keep the allocation's bookkeeping
+storage alive until they too are dropped; they do not make the inner value
+available again.
+
 ```rust
 use std::rc::{Rc, Weak};
 
@@ -238,7 +274,8 @@ backward-pointing and should not control the other value's lifetime.
 | --- | --- | --- |
 | `Box<T>` | One owner; heap allocation and indirection | Can be sent across threads when `T: Send` |
 | `Rc<T>` | Multiple owners; shared immutable access by default | Single-threaded only |
-| `RefCell<T>` | One owner; mutation checked at runtime | Single-threaded only |
+| `Cell<T>` | One owner; replaces or retrieves values through shared access | Not `Sync`; no concurrent shared access |
+| `RefCell<T>` | One owner; borrowing checked at runtime | Not `Sync`; no concurrent shared access |
 | `Rc<RefCell<T>>` | Shared ownership with runtime-checked mutation | Single-threaded only |
 | `Arc<T>` | Multiple owners with atomic reference counting | Thread-safe ownership when `T: Send + Sync` |
 
@@ -260,6 +297,8 @@ thread-safe ownership with synchronization.
   thread-safe reference counting.
 - `RefCell<T>` enforces borrowing rules at runtime and can panic on a
   conflicting borrow; `try_borrow` methods return errors instead.
+- `Cell<T>` provides simpler interior mutability when values can be replaced
+  or copied without borrowing them.
 - `Rc<RefCell<T>>` allows shared mutable state in single-threaded code.
 - `Weak<T>` avoids making a strong ownership cycle and can be upgraded while
   the value is still alive.
@@ -278,6 +317,7 @@ thread-safe ownership with synchronization.
 8. What does `Weak<T>::upgrade` return if the allocation has been dropped?
 9. Why is `Rc<RefCell<T>>` not suitable for shared mutable state across
    threads?
+10. When is `Cell<T>` a better fit than `RefCell<T>`?
 
 ## Answer Key
 
@@ -296,8 +336,10 @@ thread-safe ownership with synchronization.
 7. Each allocation retains at least one strong owner from within the cycle,
    so its strong count never reaches zero.
 8. `None`; it returns `Some(Rc<T>)` only while the value remains alive.
-9. Both `Rc` and `RefCell` are single-threaded types and do not provide
-   synchronization for concurrent access.
+9. `Rc` is not thread-safe, and `RefCell` does not synchronize concurrent
+   access; `Rc<RefCell<T>>` therefore cannot be shared safely across threads.
+10. When the value can be copied or replaced without borrowing it; `Cell`
+    avoids runtime borrow tracking and borrow guards.
 
 ## Sources
 
@@ -311,3 +353,4 @@ thread-safe ownership with synchronization.
 - [The Rust Standard Library: `Box<T>`](https://doc.rust-lang.org/std/boxed/)
 - [The Rust Standard Library: `Rc<T>`](https://doc.rust-lang.org/std/rc/)
 - [The Rust Standard Library: `RefCell<T>`](https://doc.rust-lang.org/std/cell/struct.RefCell.html)
+- [The Rust Standard Library: `Cell<T>`](https://doc.rust-lang.org/std/cell/struct.Cell.html)
