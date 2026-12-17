@@ -499,9 +499,10 @@ invalid.
 
 #### Lifetimes in function signatures
 
-Consider a function that returns the longer of two string slices. The returned
-reference must be valid for as long as the input it refers to remains valid.
-The lifetime parameter `'a` expresses that relationship:
+Consider a function that returns the string slice with the greater UTF-8 byte
+length. The returned reference must be valid for as long as the input it
+refers to remains valid. The lifetime parameter `'a` expresses that
+relationship:
 
 ```rust
 fn longer<'a>(left: &'a str, right: &'a str) -> &'a str {
@@ -521,6 +522,11 @@ fn main() {
     println!("Longer text: {result}");
 }
 ```
+
+`str::len()` counts bytes, so this comparison does not necessarily select the
+text with more Unicode scalar values or user-perceived characters. If both
+slices have the same byte length, the function returns `left` because the
+comparison uses `>=`.
 
 The signature says that both references and the returned reference share a
 relationship called `'a`. The actual lifetime used for a call is constrained
