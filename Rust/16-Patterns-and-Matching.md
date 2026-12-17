@@ -139,6 +139,24 @@ Patterns can nest. For example, `Some((x, y))` can match an `Option` that
 contains a tuple, and a struct pattern can contain patterns for enum fields.
 This lets one `match` express checks on a value's full shape.
 
+Array and slice patterns can inspect sequence shape and match selected
+elements. A `..` rest pattern can stand for zero or more elements:
+
+```rust
+let readings = [18, 21, 24, 27];
+let description = match readings.as_slice() {
+    [first, second, ..] => format!("starts with {first} and {second}"),
+    [] => String::from("no readings"),
+    [_] => String::from("one reading"),
+};
+
+assert_eq!(description, "starts with 18 and 21");
+```
+
+The `..` pattern ignores the remaining elements; it does not bind them.
+Sequence patterns can therefore distinguish lengths or prefixes without
+indexing manually.
+
 #### Borrowing while matching
 
 Matching an owned non-`Copy` value can move data out of it. If code only
@@ -159,6 +177,29 @@ assert!(name.is_some());
 Here, `value` is a reference to the `String` inside `name`, so the string is
 not moved out. Explicitly matching `&name` or matching by value can be useful
 in other contexts; choose the form that makes ownership and borrowing clear.
+
+#### Binding modes and mutability
+
+An identifier in a pattern normally moves or copies the matched value into a
+new binding, depending on its type. Writing `mut` makes that new binding
+mutable; it does not make the original value mutable. When matching through
+a reference, match ergonomics often make bindings references automatically,
+as in the previous example. The older `ref` and `ref mut` modifiers can also
+request reference bindings explicitly, but are less commonly needed in
+modern code.
+
+```rust
+let pair = (String::from("left"), String::from("right"));
+let (mut left, right) = pair;
+
+left.push_str(" side");
+assert_eq!(left, "left side");
+assert_eq!(right, "right");
+```
+
+Here, destructuring moves both strings into new bindings, and `mut` permits
+the `left` binding to be changed. The original tuple is no longer usable
+because its non-`Copy` fields were moved out.
 
 ## Literal, Range, and Alternative Patterns
 
@@ -264,7 +305,9 @@ failed match.
 
 Use `if let` when one pattern matters and other cases can be ignored or
 handled in an `else` branch. It is a compact alternative to a `match` with
-one interesting arm:
+one interesting arm. Unlike `match`, `if let` does not require every
+possible case to be handled, so add an `else` when the other cases need
+deliberate behavior:
 
 ```rust
 let result: Result<i32, &str> = Ok(42);
@@ -326,6 +369,7 @@ appropriate for its position:
 | --- | --- |
 | `match value { pattern => ... }` | Handle one or more possible cases exhaustively. |
 | `let pattern = value;` | Destructure a value with an irrefutable pattern. |
+| `fn f(pattern: Type)` or `|pattern| ...` | Destructure a parameter with an irrefutable pattern. |
 | `if let pattern = value` | Handle a matching case without spelling out every alternative. |
 | `let pattern = value else { ... };` | Handle a failed pattern and exit the current flow. |
 | `while let pattern = value` | Repeat while successive values match. |
@@ -333,9 +377,12 @@ appropriate for its position:
 | `matches!(value, pattern)` | Test whether a value matches a pattern. |
 
 Patterns can also appear in function parameters and closure parameters. For
-example, a function can take a tuple and destructure it in its parameter
-list. The key distinction is whether the position requires a pattern that
-always matches or allows one that might fail.
+example, `fn print_pair((left, right): (i32, i32))` destructures a tuple in
+its parameter list. Function and closure parameters, `let` bindings, and
+`for` loop patterns must be irrefutable because those constructs have no
+failure branch. `if let`, `while let`, and `let else` can handle refutable
+patterns. The key distinction is whether the position requires a pattern
+that always matches or provides a way to handle failure.
 
 ## Chapter Summary
 
@@ -344,9 +391,12 @@ always matches or allows one that might fail.
 - `match` evaluates arms in order and must cover every possible case.
 - `_` ignores a matched value; an identifier pattern binds it to a name.
 - Tuple, struct, and enum patterns destructure composite values, while `..`
-  ignores unlisted fields or elements where supported.
+  ignores unlisted fields or elements where supported, including array and
+  slice elements.
 - Matching an owned value can move data; matching a reference can inspect it
   without taking ownership.
+- `mut` makes a newly bound variable mutable; match ergonomics can infer
+  reference bindings when matching through references.
 - `if let`, `while let`, and `let else` handle refutable patterns in
   different control-flow situations.
 - Match guards add conditions, `@` both tests and binds, and `matches!`
@@ -367,6 +417,8 @@ always matches or allows one that might fail.
 9. What does `@` let a pattern do?
 10. Why does `value` in a pattern usually bind a new name instead of
     comparing against an existing local variable?
+11. What does `..` do in an array or slice pattern?
+12. Does `if let` guarantee that every possible case is handled?
 
 ## Answer Key
 
@@ -388,6 +440,9 @@ always matches or allows one that might fail.
    nested pattern.
 10. Identifier patterns introduce bindings. Use a constant path or match
     guard when comparison with another value is intended.
+11. It matches zero or more remaining elements without binding them.
+12. No. `if let` handles the listed pattern and leaves other cases unchecked
+    unless an `else` branch is provided.
 
 ## Sources
 
