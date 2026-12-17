@@ -62,10 +62,14 @@ invalid index as an ordinary possibility:
 ```rust
 fn main() {
     let levels = vec!["low", "medium", "high"];
+    show_level(&levels, 2);
+    show_level(&levels, 4);
+}
 
-    match levels.get(4) {
+fn show_level(levels: &[&str], index: usize) {
+    match levels.get(index) {
         Some(level) => {
-            // Output when the index exists: Level: high
+            // Output when the index exists: Level: high (for index 2)
             println!("Level: {level}");
         }
         None => {
@@ -76,17 +80,16 @@ fn main() {
 }
 ```
 
-`get(4)` returns `None` because the valid indexes in this vector are `0`, `1`,
-and `2`. The `Some` arm is included to show the other outcome. Use indexing
-when the program's logic guarantees the index is valid and a violation should
-stop execution; use `get` when the index may be outside the vector and the
-program should decide what to do.
+The first call uses index `2` and produces `Some("high")`; the second uses
+index `4` and produces `None`. Both outcomes are exercised. Use indexing when
+the program's logic guarantees the index is valid and a violation should stop
+execution; use `get` when the index may be outside the vector and the program
+should decide what to do.
 
 > **Watch out**
-A vector index is not automatically checked against its length at compile
-time. Indexing an absent element panics at runtime. Use `get` when an index
-comes from input or another value that may be out of range.
-> 
+> A vector index is not automatically checked against its length at compile
+> time. Indexing an absent element panics at runtime. Use `get` when an index
+> comes from input or another value that may be out of range.
 
 #### Borrowing elements and changing a vector
 
@@ -257,9 +260,8 @@ value. Therefore the byte length and scalar-value count differ. Neither count
 necessarily equals the number of grapheme clusters that a user perceives.
 
 > **Info**
-A `String` is UTF-8 text, not an array of characters. Choose byte iteration,
-`.chars()`, or a grapheme-aware library according to the operation's meaning.
-> 
+> A `String` is UTF-8 text, not an array of characters. Choose byte iteration,
+> `.chars()`, or a grapheme-aware library according to the operation's meaning.
 
 #### Iterating over text
 
@@ -429,10 +431,9 @@ Using the structure that matches the operation can make both the code and its
 costs easier to reason about.
 
 > **Tip**
-Prefer iteration over manual indexing when you need to process every
-element. Use `get` or map lookup when absence is a valid possibility, and
-choose a collection whose behavior matches the way the data is used.
-> 
+> Prefer iteration over manual indexing when you need to process every
+> element. Use `get` or map lookup when absence is a valid possibility, and
+> choose a collection whose behavior matches the way the data is used.
 
 ## Chapter Summary
 
@@ -479,12 +480,12 @@ through a mutable reference, which is useful for counters.
 
 ## Sources
 
-- The Rust Programming Language: Common Collections
-- The Rust Programming Language: Storing Lists of Values with Vectors
-- The Rust Programming Language: Storing UTF-8 Encoded Text with Strings
-- The Rust Programming Language: Storing Keys with Associated Values in Hash Maps
-- Rust Standard Library: `Vec<T>`
-- Rust Standard Library: `String`
-- Rust Standard Library: `HashMap<K, V>`
-- Rust Standard Library: `str`
-- The Rust Reference: String Literals
+- [The Rust Programming Language: Common Collections](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+- [The Rust Programming Language: Storing Lists of Values with Vectors](https://doc.rust-lang.org/book/ch08-01-vectors.html)
+- [The Rust Programming Language: Storing UTF-8 Encoded Text with Strings](https://doc.rust-lang.org/book/ch08-02-strings.html)
+- [The Rust Programming Language: Storing Keys with Associated Values in Hash Maps](https://doc.rust-lang.org/book/ch08-03-hash-maps.html)
+- [Rust Standard Library: `Vec<T>`](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [Rust Standard Library: `String`](https://doc.rust-lang.org/std/string/struct.String.html)
+- [Rust Standard Library: `HashMap<K, V>`](https://doc.rust-lang.org/std/collections/struct.HashMap.html)
+- [Rust Standard Library: `str`](https://doc.rust-lang.org/std/primitive.str.html)
+- [The Rust Reference: String Literals](https://doc.rust-lang.org/reference/expressions/literal-expr.html#string-literal-expressions)
