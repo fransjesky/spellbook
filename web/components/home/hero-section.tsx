@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 export const HeroSection = () => (
-  <section className="mb-9 flex flex-col justify-between gap-6 sm:mb-12 sm:flex-row sm:items-end">
+  <section className="mb-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
     <div className="max-w-2xl">
       <div className="mb-4 inline-flex items-center gap-2 rounded-full py-1 text-sm font-medium">
-        <Sparkles className="size-4 text-primary" aria-hidden="true" /> A
-        study library for curious minds
+        <Sparkles className="size-4 text-primary" aria-hidden="true" /> A study
+        library for curious minds
       </div>
       <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
         Learn. Practice. <span className="text-primary">Build.</span>

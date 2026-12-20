@@ -10,6 +10,7 @@ import {
   Network,
   ShieldCheck,
   UserRound,
+  LayoutGridPlus,
   type LucideIcon,
 } from "lucide-react";
 
@@ -22,6 +23,8 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+
+import { Separator } from "../ui/separator";
 
 function ListItem({
   title,
@@ -123,7 +126,7 @@ export const HomeHeader = () => {
         </Link>
 
         <NavigationMenu>
-          <NavigationMenuList className="gap-4">
+          <NavigationMenuList className="gap-2">
             <NavigationMenuItem>
               <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -157,10 +160,10 @@ export const HomeHeader = () => {
             <NavigationMenuItem className="hidden md:flex">
               <NavigationMenuTrigger>Learning paths</NavigationMenuTrigger>
               <NavigationMenuContent>
-                <div className="grid w-[min(42rem,calc(100vw-2rem))] grid-cols-2 gap-2 p-3">
-                  <div className="col-span-2 flex items-center gap-2 px-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="grid w-[min(42rem,calc(100vw-2rem))] grid-cols-2 gap-2 p-2">
+                  <p className="col-span-2 flex items-center gap-2 px-2 pt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Featured programming path
-                  </div>
+                  </p>
                   {featuredLearningPaths.map((component) => (
                     <ListItem
                       key={component.title}
@@ -171,9 +174,12 @@ export const HomeHeader = () => {
                       {component.description}
                     </ListItem>
                   ))}
-                  <div className="col-span-2 mt-1 flex items-center gap-2 border-t border-border/70 px-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                </div>
+                <Separator />
+                <div className="grid w-[min(42rem,calc(100vw-2rem))] grid-cols-2 gap-2 p-2">
+                  <p className="col-span-2 mt-1 flex items-center gap-2 px-2 pt-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     More subjects
-                  </div>
+                  </p>
                   {[...computerScience, ...networking].map((component) => (
                     <ListItem
                       key={component.title}
@@ -184,11 +190,17 @@ export const HomeHeader = () => {
                       {component.description}
                     </ListItem>
                   ))}
+                </div>
+                <Separator />
+                <div className="flex justify-center items-center w-[min(42rem,calc(100vw-2rem))] p-2">
                   <NavigationMenuLink
-                    className="group/browse col-span-2 mx-2 mt-1 flex h-11 items-center justify-between px-2 pt-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground dark:hover:text-white focus-visible:text-primary"
+                    className="group/browse flex h-12 w-full items-center justify-between px-4 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground dark:hover:text-white focus-visible:text-primary"
                     render={
                       <Link href="/learn">
-                        <span>Browse all learning paths</span>
+                        <span className="flex justify-center items-center gap-2">
+                          <LayoutGridPlus />
+                          Browse all learning paths
+                        </span>
                         <ArrowUpRight
                           className="size-4 shrink-0"
                           aria-hidden="true"

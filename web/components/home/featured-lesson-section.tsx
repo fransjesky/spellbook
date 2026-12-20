@@ -85,7 +85,7 @@ export const FeaturedLessonSection = () => (
             <p className="text-xs text-muted-foreground">19 chapters</p>
           </div>
         </div>
-        <Button variant="default">
+        <Button variant="default" className="cursor-pointer">
           Start Lesson
           <ArrowRight data-icon="inline-end" />
         </Button>
