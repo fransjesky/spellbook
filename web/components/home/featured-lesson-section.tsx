@@ -77,7 +77,7 @@ export const FeaturedLessonSection = () => (
       </CardContent>
       <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4">
         <div className="flex items-center gap-2">
-          <span className="grid size-10 place-items-center rounded-lg bg-primary text-white">
+          <span className="grid size-10 place-items-center bg-primary text-white">
             <BookOpenText className="size-5" aria-hidden="true" />
           </span>
           <div>
