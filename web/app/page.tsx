@@ -9,7 +9,7 @@ export default function Home() {
     <div className="min-h-svh bg-background">
       <HomeHeader />
       <Vortex
-        rangeSpeed={5}
+        rangeSpeed={6}
         className="flex w-full flex-col items-center justify-center px-2 py-4 md:px-10"
       >
         <main

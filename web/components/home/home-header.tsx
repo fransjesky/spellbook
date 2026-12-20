@@ -36,7 +36,7 @@ function ListItem({
   return (
     <li {...props} className="list-none">
       <NavigationMenuLink
-        className="group/item items-start rounded-xl p-3 transition-colors focus-visible:bg-primary/5"
+        className="group/item items-center rounded-xl p-3 transition-colors focus-visible:bg-primary/5"
         render={
           <Link href={href}>
             <span className="flex w-full items-start gap-3">
@@ -51,7 +51,7 @@ function ListItem({
                     aria-hidden="true"
                   />
                 </span>
-                <span className="mt-1 block line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                <span className="mt-1 block min-h-9 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                   {children}
                 </span>
               </span>
@@ -76,7 +76,8 @@ export const HomeHeader = () => {
       title: "Rust",
       href: "/learn/rust",
       icon: Code2,
-      description: "Learn Rust fundamentals, ownership, and practical development.",
+      description:
+        "Learn Rust fundamentals, ownership, and practical development.",
     },
   ];
 
@@ -85,7 +86,8 @@ export const HomeHeader = () => {
       title: "Computer Science",
       href: "/learn/computer-science",
       icon: Cpu,
-      description: "Explore algorithms, data structures, and computing concepts.",
+      description:
+        "Explore algorithms, data structures, and computing concepts.",
     },
   ];
 
@@ -138,14 +140,16 @@ export const HomeHeader = () => {
                     title="How to use the library"
                     icon={Compass}
                   >
-                    Choose a topic, study a lesson, and check your understanding.
+                    Choose a topic, study a lesson, and check your
+                    understanding.
                   </ListItem>
                   <ListItem
                     href="/author"
                     title="About the author"
                     icon={UserRound}
                   >
-                    Meet the person behind this growing study library.
+                    Meet and get to know the person behind this growing study
+                    library.
                   </ListItem>
                 </ul>
               </NavigationMenuContent>
@@ -181,11 +185,14 @@ export const HomeHeader = () => {
                     </ListItem>
                   ))}
                   <NavigationMenuLink
-                    className="col-span-2 mt-1 flex items-center justify-between rounded-xl border border-primary/50 bg-primary/30 px-4 py-3 text-sm font-semibold transition-colors hover:border-primary/50 hover:bg-primary/50"
+                    className="group/browse col-span-2 mx-2 mt-1 flex h-11 items-center justify-between px-2 pt-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground dark:hover:text-white focus-visible:text-primary"
                     render={
                       <Link href="/learn">
-                        Browse all learning paths
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                        <span>Browse all learning paths</span>
+                        <ArrowUpRight
+                          className="size-4 shrink-0"
+                          aria-hidden="true"
+                        />
                       </Link>
                     }
                   />

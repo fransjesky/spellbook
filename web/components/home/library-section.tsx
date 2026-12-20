@@ -48,7 +48,7 @@ export const LibrarySection = () => (
       </h3>
     </div>
 
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 cursor-pointer">
       {categories.map((category) => (
         <CategoryCard key={category.title} category={category} />
       ))}
