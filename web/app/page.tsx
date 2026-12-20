@@ -1,15 +1,30 @@
 "use client";
 
-import { ModeToggle } from "@/components/theme-toggle";
-import { useHighlightedCode } from "@/hooks/use-highlighted-code";
+import Image from "next/image";
+import Link from "next/link";
 import {
-  CodeBlock,
-  CodeBlockContent,
-  CodeBlockHeader,
-  CodeBlockLine,
-  CodeBlockTitle,
-} from "@/components/ui/code-block";
+  ArrowRight,
+  BookOpenText,
+  Code2,
+  Cpu,
+  Network,
+  NotebookTabs,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  TerminalIcon,
+} from "lucide-react";
 
+import { ModeToggle } from "@/components/theme-toggle";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardAction,
@@ -19,297 +34,306 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-
-import { Button } from "@/components/ui/button";
-
-import { Field, FieldLabel } from "@/components/ui/field";
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "@/components/ui/code-block";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { useHighlightedCode } from "@/hooks/use-highlighted-code";
 
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
+const categories = [
+  {
+    title: "Programming Languages",
+    description:
+      "Learn languages through their syntax, core concepts, idioms, and practical examples.",
+    image: "/01.jpg",
+    imageAlt: "A code editor open on a desktop monitor",
+    icon: Code2,
+  },
+  {
+    title: "Computer Science",
+    description:
+      "Explore the ideas behind computing, from algorithms and data structures to operating systems.",
+    image: "/02.jpg",
+    imageAlt: "A close-up of a computer processor",
+    icon: Cpu,
+  },
+  {
+    title: "Networking & Systems",
+    description:
+      "See how computers communicate and how the systems behind software work.",
+    image: "/03.jpg",
+    imageAlt: "Network cables connected to a router",
+    icon: Network,
+  },
+  {
+    title: "Cloud & Cybersecurity",
+    description:
+      "Understand cloud infrastructure, secure practices, and the principles of protecting software.",
+    image: "/04.jpg",
+    imageAlt: "Rows of servers in a data center",
+    icon: ShieldCheck,
+  },
+];
 
-import { Separator } from "@/components/ui/separator";
+interface SourceCodeProps {
+  codes: ReturnType<typeof useHighlightedCode>;
+}
 
-import {
-  TerminalIcon,
-  BookOpenText,
-  ArrowRight,
-  Search,
-  LayoutGrid,
-} from "lucide-react";
+const SourceCode = ({ codes }: SourceCodeProps) => (
+  <CodeBlock className="text-xs bg-gray-100">
+    <CodeBlockHeader className="justify-between border-b dark:border-white/5 pb-3">
+      <CodeBlockTitle className="font-heading">src/main.rs</CodeBlockTitle>
+      <span className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="size-2.5 rounded-full bg-emerald-400" />
+        <span className="size-2.5 rounded-full bg-amber-400" />
+        <span className="size-2.5 rounded-full bg-rose-400" />
+      </span>
+    </CodeBlockHeader>
+    <CodeBlockContent lineNumbers className="leading-relaxed">
+      {codes.map((line, index) => (
+        <CodeBlockLine key={index}>{line}</CodeBlockLine>
+      ))}
+    </CodeBlockContent>
+  </CodeBlock>
+);
+
+const TerminalPreview = () => (
+  <CodeBlock className="text-xs bg-gray-100">
+    <CodeBlockHeader className="justify-between border-b dark:border-white/5 pb-3">
+      <CodeBlockTitle className="font-heading">
+        <TerminalIcon aria-hidden="true" /> Terminal
+      </CodeBlockTitle>
+      <span className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="size-2.5 rounded-full bg-emerald-400" />
+        <span className="size-2.5 rounded-full bg-amber-400" />
+        <span className="size-2.5 rounded-full bg-rose-400" />
+      </span>
+    </CodeBlockHeader>
+    <CodeBlockContent className="space-y-1 leading-relaxed">
+      <CodeBlockLine>
+        <span className="text-orange-500 mr-2">$</span>
+        {useHighlightedCode("cargo run", "bash")}
+      </CodeBlockLine>
+      <CodeBlockLine className="text-emerald-400">
+        Compiling rust_fundamentals...
+      </CodeBlockLine>
+      <CodeBlockLine className="text-muted-foreground">
+        Finished in 0.42s
+      </CodeBlockLine>
+      <CodeBlockLine className="mt-2 text-foreground">
+        Learn Rust. Practice. Build. 🦀
+      </CodeBlockLine>
+      <CodeBlockLine className="text-foreground">
+        Lessons completed: 1
+      </CodeBlockLine>
+    </CodeBlockContent>
+  </CodeBlock>
+);
 
 export default function Home() {
-  const codes = `fn main() {
-    let language: &str = "Rust";
-    let mut lessons_completed: u8 = 0;
+  const code = `fn main() {
+  let language = "Rust";
+  let mut lessons_completed = 0;
 
-    lessons_completed += 1;
+  lessons_completed += 1;
 
-    println!("Learn {language}. Practice. Build. 🦀");
-    println!("Lessons completed: {lessons_completed}");
-  }`;
-  const codeLines = useHighlightedCode(codes, "rust");
-
-  const commands = ["cargo build", "cargo run"];
-  const CommandLines = (index: number) => {
-    return useHighlightedCode(commands[index], "bash");
-  };
+  println!("Learn {language}. Practice. Build. 🦀");
+  println!("Lessons completed: {lessons_completed}");
+}`;
+  const codeLines = useHighlightedCode(code, "rust");
 
   return (
-    <>
-      <div className="h-16 flex mx-8 justify-between items-center">
-        <span className="font-heading font-medium">Spellbook</span>
-        <ModeToggle />
-      </div>
-      <main className="container">
-        <div className="mx-auto h-[calc(100dvh-4rem)] w-full max-w-6xl flex flex-col justify-center items-center @md:flex-row">
-          <div className="w-full flex gap-10">
-            <section>
-              <div className="flex gap-2 text-4xl font-bold font-heading">
-                <h1>Learn.</h1>
-                <h1>Practice.</h1>
-                <h1 className="text-primary">Build.</h1>
-              </div>
-              <p className="mt-2 text-gray-400">
-                A personal library of technical knowledge. Explore programming
-                languages, computer science, and the technologies that shapes
-                our world.
-              </p>
-              <div className="mt-8">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>
-                      <Breadcrumb>
-                        <BreadcrumbList className="text-xs">
-                          <BreadcrumbItem>
-                            <BreadcrumbLink>Rust</BreadcrumbLink>
-                          </BreadcrumbItem>
-                          <BreadcrumbSeparator />
-                          <BreadcrumbItem>
-                            <BreadcrumbPage>Fundamentals</BreadcrumbPage>
-                          </BreadcrumbItem>
-                        </BreadcrumbList>
-                      </Breadcrumb>
-                    </CardTitle>
-                    <CardAction className="text-xs">Chapter 01 / 19</CardAction>
-                  </CardHeader>
-                  <CardContent>
-                    <div>
-                      <h1 className="text-xl font-heading font-bold">
-                        Variables and Mutability
-                      </h1>
-                      <p className="my-4 text-gray-400">
-                        Learn how Rust handles variables, mutability, and
-                        variable shadowing.
-                      </p>
-                    </div>
-                    <div>
-                      <CodeBlock className="text-xs">
-                        <CodeBlockHeader className="flex justify-between">
-                          <CodeBlockTitle className="text-muted-foreground font-heading">
-                            src/main.rs
-                          </CodeBlockTitle>
-                          <span
-                            className="flex items-center gap-1.5"
-                            aria-hidden="true"
-                          >
-                            <span className="size-2.5 rounded-full bg-green-500" />
-                            <span className="size-2.5 rounded-full bg-yellow-500" />
-                            <span className="size-2.5 rounded-full bg-red-500" />
-                          </span>
-                        </CodeBlockHeader>
-                        <CodeBlockContent lineNumbers>
-                          {codeLines.map((line, index) => (
-                            <CodeBlockLine key={index}>{line}</CodeBlockLine>
-                          ))}
-                        </CodeBlockContent>
-                      </CodeBlock>
-                    </div>
-                    <div className="mt-4">
-                      <CodeBlock className="text-xs">
-                        <CodeBlockHeader className="flex justify-between">
-                          <CodeBlockTitle className="font-heading">
-                            <TerminalIcon />
-                            Terminal
-                          </CodeBlockTitle>
-                          <span
-                            className="flex items-center gap-1.5"
-                            aria-hidden="true"
-                          >
-                            <span className="size-2.5 rounded-full bg-green-500" />
-                            <span className="size-2.5 rounded-full bg-yellow-500" />
-                            <span className="size-2.5 rounded-full bg-red-500" />
-                          </span>
-                        </CodeBlockHeader>
-                        <CodeBlockContent>
-                          <CodeBlockLine>
-                            <span className="text-orange-400">$ </span>
-                            {CommandLines(0)[0]}
-                          </CodeBlockLine>
-                          <CodeBlockLine className="text-emerald-400">
-                            Compiling rust_fundamentals v0.1.0
-                          </CodeBlockLine>
-                          <CodeBlockLine className="text-muted-foreground">
-                            Finished `dev` profile [unoptimized + debuginfo]
-                            target(s) in 0.42s
-                          </CodeBlockLine>
-                          <CodeBlockLine></CodeBlockLine>
-                          <CodeBlockLine>
-                            <span className="text-orange-400">$ </span>
-                            {CommandLines(1)[0]}
-                          </CodeBlockLine>
-                          <CodeBlockLine className="text-muted-foreground">
-                            Finished `dev` profile [unoptimized + debuginfo]
-                            target(s) in 0.02s
-                          </CodeBlockLine>
-                          <CodeBlockLine className="text-muted-foreground">
-                            Running `target/debug/rust_fundamentals`
-                          </CodeBlockLine>
-                          <CodeBlockLine></CodeBlockLine>
-                          <CodeBlockLine>
-                            Learn Rust. Practice. Build. 🦀
-                          </CodeBlockLine>
-                          <CodeBlockLine>Lessons completed: 1</CodeBlockLine>
-                        </CodeBlockContent>
-                      </CodeBlock>
-                    </div>
-                  </CardContent>
-                  <CardFooter className="flex justify-between">
-                    <div className="flex items-center">
-                      <BookOpenText />
-                      <div className="mx-4">
-                        <h3 className="font-heading">Rust</h3>
-                        <p className="text-xs text-muted-foreground">
-                          19 chapters
-                        </p>
-                      </div>
-                    </div>
-                    <Button variant="default">
-                      Start Lesson
-                      <ArrowRight data-icon="inline-end" />
-                    </Button>
-                  </CardFooter>
-                </Card>
-              </div>
-            </section>
-            <Separator orientation="vertical" className="h-full" />
-            <section>
-              <div className="h-full flex items-center">
-                <div className="w-full">
-                  <Field>
-                    <FieldLabel
-                      htmlFor="explore-library"
-                      className="font-heading font-medium text-lg"
-                    >
-                      Explore the library
-                    </FieldLabel>
-                    <InputGroup>
-                      <InputGroupAddon align="inline-start">
-                        <Search />
-                      </InputGroupAddon>
-                      <InputGroupInput
-                        id="explore-library"
-                        placeholder="Search lessons, topics, or concepts..."
-                      />
-                      <InputGroupAddon align="inline-end">
-                        <KbdGroup>
-                          <Kbd>⌘</Kbd>
-                          <span>+</span>
-                          <Kbd>K</Kbd>
-                        </KbdGroup>
-                      </InputGroupAddon>
-                    </InputGroup>
-                    <Button variant="default">
-                      <LayoutGrid data-icon="inline-start" />
-                      Browse all topics
-                      <ArrowRight data-icon="inline-end" />
-                    </Button>
-                  </Field>
-                  <div className="my-6">
-                    <h1 className="font-heading font-medium text-lg">
-                      Explore by Category
-                    </h1>
-                    <div className="mt-2 grid grid-cols-2 gap-8">
-                      <Card className="relative mx-auto w-full max-w-sm pt-0">
-                        <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-                        <img
-                          src="01.jpg"
-                          alt="Event cover"
-                          className="relative z-20 aspect-video w-full object-cover grayscale brightness-150 dark:brightness-40"
-                        />
-                        <CardHeader>
-                          <CardTitle>Programming Languages</CardTitle>
-                          <CardDescription>
-                            Learn languages through their syntax, core concepts,
-                            idioms, and practical examples.
-                          </CardDescription>
-                        </CardHeader>
-                      </Card>
-                      <Card className="relative mx-auto w-full max-w-sm pt-0">
-                        <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-                        <img
-                          src="02.jpg"
-                          alt="Event cover"
-                          className="relative z-20 aspect-video w-full object-cover grayscale brightness-150 dark:brightness-40"
-                        />
-                        <CardHeader>
-                          <CardTitle>Computer Science</CardTitle>
-                          <CardDescription>
-                            Understand the ideas behind computing, from
-                            algorithms and data structures to operating systems.
-                          </CardDescription>
-                        </CardHeader>
-                      </Card>
-                      <Card className="relative mx-auto w-full max-w-sm pt-0">
-                        <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-                        <img
-                          src="03.jpg"
-                          alt="Event cover"
-                          className="relative z-20 aspect-video w-full object-cover grayscale brightness-150 dark:brightness-40"
-                        />
-                        <CardHeader>
-                          <CardTitle>Networking and Systems</CardTitle>
-                          <CardDescription>
-                            Explore how computers communicate and how the
-                            systems behind software work.
-                          </CardDescription>
-                        </CardHeader>
-                      </Card>
-                      <Card className="relative mx-auto w-full max-w-sm pt-0">
-                        <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-                        <img
-                          src="04.jpg"
-                          alt="Event cover"
-                          className="relative z-20 aspect-video w-full object-cover grayscale brightness-150 dark:brightness-40"
-                        />
-                        <CardHeader>
-                          <CardTitle>Cloud and Cybersecurity</CardTitle>
-                          <CardDescription>
-                            Learn how to build, deploy, and protect applications
-                            and infrastructure in the cloud.
-                          </CardDescription>
-                        </CardHeader>
-                      </Card>
-                    </div>
+    <div className="min-h-svh bg-background">
+      <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-xl">
+        <div className="container flex h-16 max-w-7xl items-center justify-between">
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="Spellbook home"
+          >
+            <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+              <NotebookTabs className="size-5" aria-hidden="true" />
+            </span>
+            <span className="font-heading text-lg font-semibold tracking-tight">
+              Spellbook
+            </span>
+          </Link>
+          <ModeToggle />
+        </div>
+      </header>
+
+      <main
+        id="home"
+        className="container h-[calc(100svh-4rem)] max-w-7xl py-18 flex flex-col justify-center"
+      >
+        <section className="mb-9 flex flex-col justify-between gap-6 sm:mb-12 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full py-1 text-sm font-medium">
+              <Sparkles className="size-4 text-primary" aria-hidden="true" /> A
+              study library for curious minds
+            </div>
+            <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              Learn. Practice. <span className="text-primary">Build.</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Build lasting technical knowledge, one clear lesson at a time.
+              Explore programming, computer science, and the systems that shape
+              our world.
+            </p>
+          </div>
+          <a
+            href="#library"
+            className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Explore library <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        </section>
+
+        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10">
+          <section aria-labelledby="featured-title" className="min-w-0">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-primary" />
+              Featured learning path
+            </div>
+            <Card className="border-border/80 bg-card shadow-xl shadow-black/5 dark:shadow-black/20">
+              <CardHeader className="gap-4 border-b border-border/70 pb-5">
+                <CardTitle>
+                  <Breadcrumb>
+                    <BreadcrumbList className="text-xs">
+                      <BreadcrumbItem>
+                        <BreadcrumbLink>Rust</BreadcrumbLink>
+                      </BreadcrumbItem>
+                      <BreadcrumbSeparator />
+                      <BreadcrumbItem>
+                        <BreadcrumbPage>Fundamentals</BreadcrumbPage>
+                      </BreadcrumbItem>
+                    </BreadcrumbList>
+                  </Breadcrumb>
+                </CardTitle>
+                <CardAction className="text-xs">Chapter 01 / 19</CardAction>
+                <div>
+                  <h2
+                    id="featured-title"
+                    className="font-heading text-xl font-semibold sm:text-2xl"
+                  >
+                    Variables and Mutability
+                  </h2>
+                  <CardDescription className="mt-2 max-w-lg leading-6">
+                    Learn how Rust handles variables, mutability, and variable
+                    shadowing.
+                  </CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <SourceCode codes={codeLines} />
+                <TerminalPreview />
+              </CardContent>
+              <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-10 place-items-center rounded-lg bg-primary text-white">
+                    <BookOpenText className="size-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-heading font-semibold">Rust</p>
+                    <p className="text-xs text-muted-foreground">19 chapters</p>
                   </div>
                 </div>
-              </div>
-            </section>
-          </div>
+                <Button variant="default">
+                  Start Lesson
+                  <ArrowRight data-icon="inline-end" />
+                </Button>
+              </CardFooter>
+            </Card>
+          </section>
+
+          <section
+            id="library"
+            aria-labelledby="library-title"
+            className="min-w-0 scroll-mt-24"
+          >
+            <div className="mb-5 flex flex-col gap-1">
+              <h2
+                id="library-title"
+                className="font-heading text-2xl font-semibold tracking-tight"
+              >
+                Explore the library
+              </h2>
+              <p className="text-sm leading-6 text-muted-foreground">
+                Find a subject and follow your curiosity.
+              </p>
+            </div>
+
+            <label htmlFor="library-search" className="sr-only">
+              Search library categories
+            </label>
+            <InputGroup className="mb-6 h-11 rounded-xl bg-card shadow-sm focus-within:ring-2 focus-within:ring-ring/50">
+              <InputGroupAddon align="inline-start">
+                <Search
+                  className="size-4 text-muted-foreground"
+                  aria-hidden="true"
+                />
+              </InputGroupAddon>
+              <InputGroupInput
+                id="library-search"
+                type="search"
+                placeholder="Search lessons..."
+                autoComplete="off"
+              />
+            </InputGroup>
+
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="font-heading text-base font-semibold">
+                Browse by category
+              </h3>
+              <span className="text-xs text-muted-foreground">
+                {categories.length} subjects
+              </span>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {categories.map((category) => {
+                const Icon = category.icon;
+                return (
+                  <article
+                    key={category.title}
+                    className="relative isolate min-w-0 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm"
+                  >
+                    <div className="relative aspect-[2.15/1] overflow-hidden bg-muted">
+                      <Image
+                        src={category.image}
+                        alt={category.imageAlt}
+                        fill
+                        sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 42vw, (min-width: 640px) 44vw, 100vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-black/10" />
+                      <span className="absolute left-3 top-3 grid size-9 place-items-center rounded-xl border border-white/20 bg-black/35 text-white shadow-sm backdrop-blur-md">
+                        <Icon className="size-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-heading text-base font-semibold leading-snug">
+                        {category.title}
+                      </h4>
+                      <p className="mt-1.5 text-sm leading-5 text-muted-foreground">
+                        {category.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </main>
-    </>
+    </div>
   );
 }
