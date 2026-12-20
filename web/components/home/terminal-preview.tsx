@@ -11,7 +11,7 @@ import { useHighlightedCode } from "@/hooks/use-highlighted-code";
 import { TerminalIcon } from "lucide-react";
 
 export const TerminalPreview = () => (
-  <CodeBlock className="text-xs bg-gray-100">
+  <CodeBlock className="text-xs bg-gray-100 select-none">
     <CodeBlockHeader className="justify-between border-b dark:border-white/5 pb-3">
       <CodeBlockTitle className="font-heading">
         <TerminalIcon aria-hidden="true" /> Terminal
