@@ -3,7 +3,7 @@ import { ModeToggle } from "@/components/theme-toggle";
 import { NotebookTabs } from "lucide-react";
 
 export const HomeHeader = () => (
-  <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-xl">
+  <header className="w-full fixed top-0 z-40">
     <div className="container flex h-16 max-w-7xl items-center justify-between">
       <Link
         href="/"

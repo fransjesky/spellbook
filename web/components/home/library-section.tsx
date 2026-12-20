@@ -46,9 +46,6 @@ export const LibrarySection = () => (
       <h3 className="font-heading text-base font-semibold">
         Browse by category
       </h3>
-      <span className="text-xs text-muted-foreground">
-        {categories.length} subjects
-      </span>
     </div>
 
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
