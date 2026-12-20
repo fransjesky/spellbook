@@ -33,7 +33,11 @@ const source = `fn main() {
 }`;
 
 export const FeaturedLessonSection = () => (
-  <section aria-labelledby="featured-title" className="min-w-0">
+  <section
+    id="featured-path"
+    aria-labelledby="featured-title"
+    className="min-w-0 scroll-mt-24"
+  >
     <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
       <span className="size-1.5 rounded-full bg-primary" />
       Featured learning path
