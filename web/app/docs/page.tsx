@@ -8,6 +8,7 @@ import {
   GitPullRequest,
   Layers3,
   UserRound,
+  CircleDot,
   Route,
 } from "lucide-react";
 
@@ -336,13 +337,23 @@ export default function DocsPage() {
           </p>
         </section>
 
-        <Link
-          href="https://github.com/fransjesky/spellbook/issues"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-        >
-          Open a GitHub issue
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
+          <Link
+            href="https://github.com/fransjesky/spellbook/issues"
+            className="inline-flex items-center gap-1.5 text-right hover:underline"
+          >
+            <CircleDot className="size-4" aria-hidden="true" />
+            Open a GitHub issue
+          </Link>
+
+          <Link
+            href="/docs/platform"
+            className="inline-flex items-center gap-1.5 text-right hover:underline"
+          >
+            Start: Platform guide
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </section>
       </article>
     </main>
   );

@@ -6,12 +6,12 @@ import {
   Layers3,
   Palette,
   Sparkles,
-  BadgeCheck,
   Languages,
   FileCode2,
   Image as ImageIcon,
   Users,
   GraphStar,
+  BookBookmark,
 } from "lucide-react";
 
 const technologies = [
@@ -125,7 +125,7 @@ export default function PlatformDocsPage() {
     <main className="relative mx-auto w-full max-w-7xl py-10">
       <article className="max-w-7xl">
         <div className="mb-5 flex items-center gap-2 text-sm font-medium">
-          <BadgeCheck className="size-4 text-primary" aria-hidden="true" />
+          <BookBookmark className="size-4 text-primary" aria-hidden="true" />
           Platform guide
         </div>
         <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -202,8 +202,8 @@ export default function PlatformDocsPage() {
                 key={title}
                 className="grid gap-3 p-4 sm:grid-cols-[2.25rem_1fr] sm:gap-4 sm:p-5"
               >
-                <span className="grid size-9 place-items-center bg-muted text-primary">
-                  <Icon className="size-4" aria-hidden="true" />
+                <span className="grid size-10 place-items-center bg-primary text-white">
+                  <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div>
                   <h4 className="font-heading text-base font-semibold">
@@ -355,7 +355,7 @@ export default function PlatformDocsPage() {
           </div>
         </section>
 
-        <section className="mt-4 w-full flex justify-between items-center text-sm font-medium text-primary">
+        <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
           <Link
             href="/docs"
             className="inline-flex items-center gap-1.5 hover:underline"

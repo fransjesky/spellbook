@@ -3,9 +3,17 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  PersonEllipse,
+  Check,
+  CircleChevronsRight,
   Compass,
-  Library,
+  Lightbulb,
+  LockKeyhole,
   RotateCcw,
+  ShieldCheck,
+  Target,
+  Sprout,
+  Orbit,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -31,112 +39,240 @@ export default function AboutSpellbookPage() {
   return (
     <main className="relative z-10 mx-auto w-full max-w-7xl py-10">
       <article className="max-w-7xl">
-        <Link
-          href="/docs"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden="true" /> Documentation
-          overview
-        </Link>
-        <p className="text-sm font-medium text-primary">Getting started</p>
-        <h1 className="mt-2 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-          About Spellbook
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-muted-foreground">
-          Spellbook is a learning library built to bring useful material into
-          one place and make it easier to study with continuity. It is both a
-          platform for sharing organized learning resources and a personal
-          project shaped by the process of learning them.
-        </p>
-
-        <section className="mt-12 border-t pt-9" aria-labelledby="why-title">
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <Compass className="size-4" aria-hidden="true" /> The reason it
-            began
+        <header>
+          <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+            <CircleChevronsRight
+              className="size-4 text-primary"
+              aria-hidden="true"
+            />
+            Getting started <span className="h-px w-6 bg-primary" />
+            The story behind the project
           </div>
-          <h2
-            id="why-title"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight"
-          >
-            One place to follow an idea
-          </h2>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            Learning something new often means moving between articles, videos,
-            tutorials, documentation, and personal notes. That variety can be
-            helpful, but it can also make it hard to remember where an
-            explanation came from, what to study next, or how one concept
-            connects to another.
+
+          <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+            About <span className="text-primary">Spellbook</span>
+          </h1>
+          <p className="mt-5 text-muted-foreground">
+            Spellbook is a learning library built to bring useful material into
+            one place and make it easier to study with continuity. It is both a
+            platform for sharing organized learning resources and a personal
+            project shaped by the process of learning them.
           </p>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            I wanted a more centralized place to gather and organize what I
-            study. Spellbook is my attempt to make that: a growing collection
-            where I can return to topics, build a clearer path through them, and
-            share the material in a form that is easier to navigate.
-          </p>
+        </header>
+
+        <section
+          aria-labelledby="philosophy-title"
+          className="mt-10 grid overflow-hidden border md:grid-cols-[minmax(0,1fr)_18rem]"
+        >
+          <div className="p-6 sm:p-8">
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <PersonEllipse
+                className="size-4 text-primary"
+                aria-hidden="true"
+              />
+              Philosophy
+            </div>
+            <h2
+              id="philosophy-title"
+              className="mt-4 max-w-2xl font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Education should be open to everyone.
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              I believe everyone deserves the opportunity and the right to
+              learn. Education is an important part of life, and access to
+              useful learning material should not depend on someone being able
+              to pay for it. That is why I made Spellbook free to use and open
+              source.
+            </p>
+            <p className="mt-3 text-muted-foreground">
+              I hope this project can help people explore subjects, build
+              knowledge, and keep learning at their own pace. Sharing what we
+              learn can make learning more accessible to others.
+            </p>
+          </div>
+          <div className="flex flex-col justify-between gap-8 border-t bg-primary p-6 text-primary-foreground md:border-l md:border-t-0 sm:p-8">
+            <BookOpen className="size-7" aria-hidden="true" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/70">
+                The belief behind it
+              </p>
+              <p className="mt-3 font-heading text-xl font-semibold leading-snug">
+                Learning should be something we can share.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section
-          className="mt-12 border-t pt-9"
-          aria-labelledby="purpose-title"
+          aria-labelledby="privacy-title"
+          className="mt-5 grid border md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <Library className="size-4" aria-hidden="true" /> The purpose
+          <div className="border-b p-6 md:border-b-0 md:border-r sm:p-8">
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
+              Privacy by design
+            </div>
+            <h2
+              id="privacy-title"
+              className="mt-2 font-heading text-2xl font-semibold tracking-tight"
+            >
+              Learn without an account.
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Respecting people’s privacy is part of how I want Spellbook to
+              work.
+            </p>
+          </div>
+          <div className="p-6 sm:p-8">
+            <p className="text-muted-foreground">
+              Spellbook does not require an account or login. The current
+              platform has no account system, analytics, or learning-progress
+              tracking, and it does not ask you to submit personal information
+              to use the library. Your study is not tied to a cloud profile.
+            </p>
+            <p className="mt-4 text-muted-foreground">
+              The browser does remember a small number of interface preferences,
+              such as the selected theme and whether the sidebar is collapsed.
+              These are stored in browser site data. Clearing that data resets
+              those preferences. Spellbook does not currently save lesson
+              progress; if local progress tracking is added later, the intention
+              is to keep it in your browser rather than require an account.
+            </p>
+            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              <div className="flex items-center gap-2 border bg-card px-3 py-2.5 text-sm">
+                <LockKeyhole
+                  className="size-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                No account or login
+              </div>
+              <div className="flex items-center gap-2 border bg-card px-3 py-2.5 text-sm">
+                <Check
+                  className="size-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                Preferences stay in your browser
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="why-title"
+          className="mt-14 grid gap-6 border-t py-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-12"
+        >
+          <div>
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <Lightbulb className="size-4 text-primary" aria-hidden="true" />
+              The reason it began
+            </div>
+            <h2
+              id="why-title"
+              className="mt-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              One place to follow an idea
+            </h2>
+          </div>
+          <div className="space-y-4 text-muted-foreground">
+            <p>
+              Learning something new often means moving between articles,
+              videos, tutorials, documentation, and personal notes. That variety
+              can be helpful, but it can also make it hard to remember where an
+              explanation came from, what to study next, or how one concept
+              connects to another.
+            </p>
+            <p>
+              I wanted a more centralized place to gather and organize what I
+              study. Spellbook is my attempt to make that: a growing collection
+              where I can return to topics, build a clearer path through them,
+              and share the material in a form that is easier to navigate.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="purpose-title" className="border-t py-10">
+          <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+            <Target className="size-4 text-primary" aria-hidden="true" />
+            The purpose
           </div>
           <h2
             id="purpose-title"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight"
+            className="mt-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
           >
             A library that supports steady learning
           </h2>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            Spellbook is intended to help learners find a subject, follow
-            material in a useful order, and revisit earlier lessons without
-            having to rebuild their study trail each time. Topics are grouped
-            into learning paths so that related ideas can live together as the
-            collection grows.
+          <p className="mt-3 text-muted-foreground">
+            Find a subject, follow a useful order, and return to earlier ideas
+            as your understanding grows.
           </p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+
+          <div className="mt-6 grid grid-cols-3 gap-3">
             {values.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="rounded-xl border bg-card p-4">
-                <Icon className="size-5 text-primary" aria-hidden="true" />
-                <h3 className="mt-3 text-sm font-semibold">{title}</h3>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  {body}
-                </p>
-              </div>
+              <section
+                key={title}
+                className="grid border gap-3 p-4 sm:grid-cols-[2.25rem_1fr] sm:gap-4 sm:p-5"
+              >
+                <span className="grid size-10 place-items-center bg-primary text-white">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h4 className="font-heading text-base font-semibold">
+                    {title}
+                  </h4>
+                  <p className="mt-1 text-sm text-muted-foreground">{body}</p>
+                </div>
+              </section>
             ))}
           </div>
         </section>
 
         <section
-          className="mt-12 border-t pt-9"
           aria-labelledby="ongoing-title"
+          className="grid gap-5 border p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:p-8"
         >
-          <h2
-            id="ongoing-title"
-            className="font-heading text-2xl font-semibold tracking-tight"
-          >
-            An evolving project
-          </h2>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            Spellbook is not presented as a finished curriculum. The library
-            will change as I study, learn from mistakes, and find better ways to
-            explain a topic. Some areas will be more complete than others, and
-            new material will be added over time. That ongoing nature is part of
-            the project: the site is a practical tool for learning as well as a
-            place to share it.
-          </p>
+          <div>
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <Sprout className="size-4 text-primary" aria-hidden="true" />A
+              work in progress
+            </div>
+
+            <h2
+              id="ongoing-title"
+              className="mt-2 font-heading text-2xl font-semibold tracking-tight"
+            >
+              An evolving project
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Spellbook is not a finished curriculum. It will change as I study,
+              learn from mistakes, and find better ways to explain a topic. Some
+              areas will be more complete than others, and new material will be
+              added over time. The site is a practical tool for learning as well
+              as a place to share it.
+            </p>
+          </div>
+          <span className="grid size-10 place-items-center border bg-primary text-white">
+            <Orbit className="size-5" aria-hidden="true" />
+          </span>
         </section>
 
-        <div className="mt-10 border-t pt-5">
+        <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
+          <Link
+            href="/docs/platform"
+            className="inline-flex items-center gap-1.5 hover:underline"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Back: Platform guide
+          </Link>
+
           <Link
             href="/docs/how-to-use"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-right hover:underline"
           >
-            Next: How to use the library{" "}
+            Next: How to use the library
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </div>
+        </section>
       </article>
     </main>
   );

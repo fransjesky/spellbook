@@ -132,14 +132,14 @@ export const HomeHeader = () => {
               <NavigationMenuContent>
                 <ul className="w-[min(23rem,calc(100vw-2rem))] space-y-1 p-2">
                   <ListItem
-                    href="/about"
+                    href="/docs/about-spellbook"
                     title="About Spellbook"
                     icon={NotebookTabs}
                   >
                     The purpose of Spellbook and how lessons are organized.
                   </ListItem>
                   <ListItem
-                    href="/guide"
+                    href="/docs/how-to-use"
                     title="How to use the library"
                     icon={Compass}
                   >
@@ -147,7 +147,7 @@ export const HomeHeader = () => {
                     understanding.
                   </ListItem>
                   <ListItem
-                    href="/author"
+                    href="/docs/about-the-author"
                     title="About the author"
                     icon={UserRound}
                   >
