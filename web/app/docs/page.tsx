@@ -48,7 +48,7 @@ const documents = [
 
 export default function DocsPage() {
   return (
-    <main className="relative z-10 mx-auto w-full max-w-7xl py-10">
+    <main className="relative mx-auto w-full max-w-7xl py-10">
       <article className="max-w-7xl">
         <div className="mb-5 flex items-center gap-2 text-sm font-medium">
           <BookOpen className="size-4 text-primary" aria-hidden="true" />
@@ -57,7 +57,7 @@ export default function DocsPage() {
         <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
           Documentation overview
         </h1>
-        <p className="mt-5 text-lg leading-8 text-muted-foreground">
+        <p className="mt-5 text-muted-foreground">
           This is the guide to Spellbook as a platform and as a learning
           project. It covers how the site is put together, what the project is
           trying to make possible, how to get value from its library, and the
@@ -84,7 +84,7 @@ export default function DocsPage() {
               </h2>
             </div>
           </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-6 grid gap-2 sm:grid-cols-2">
             {documents.map(
               ({ href, icon: Icon, eyebrow, title, description }) => (
                 <Link
@@ -111,7 +111,7 @@ export default function DocsPage() {
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     {description}
                   </p>
                 </Link>
@@ -136,7 +136,7 @@ export default function DocsPage() {
               >
                 Where should I begin?
               </h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 If you are new to Spellbook, start with About Spellbook, then
                 read How to use the library. Visit the platform guide if you are
                 curious about the implementation, or About the author for the
@@ -167,7 +167,7 @@ export default function DocsPage() {
           >
             Built in the open
           </h2>
-          <p className="mt-3 leading-6 text-muted-foreground">
+          <p className="mt-3 text-muted-foreground">
             Spellbook is an open-source project. You can explore the source,
             follow its development, and contribute through the GitHub
             repository. The project is released under the MIT License.
@@ -179,7 +179,7 @@ export default function DocsPage() {
             <p className="mt-1 text-sm text-muted-foreground">
               Copyright © 2026 Frans Jesky
             </p>
-            <div className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
+            <div className="mt-4 space-y-3 text-sm text-muted-foreground">
               <p>
                 Permission is hereby granted, free of charge, to any person
                 obtaining a copy of this software and associated documentation
@@ -194,7 +194,7 @@ export default function DocsPage() {
                 The above copyright notice and this permission notice shall be
                 included in all copies or substantial portions of the Software.
               </p>
-              <p className="text-xs leading-5">
+              <p className="text-xs">
                 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
                 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
                 OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -236,7 +236,7 @@ export default function DocsPage() {
           >
             Help make the library better
           </h2>
-          <p className="mt-3 leading-6 text-muted-foreground">
+          <p className="mt-3 text-muted-foreground">
             Corrections, clearer explanations, missing context, and useful new
             material are welcome. Before opening a pull request, read the
             contribution and commit guidance in the{" "}
@@ -271,7 +271,7 @@ export default function DocsPage() {
           <h3 className="mt-7 text-sm font-semibold">
             Make each change reviewable
           </h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground marker:text-primary">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground marker:text-primary">
             <li>
               Keep a pull request focused, explain the reason for the change,
               and link a related issue when there is one.
@@ -299,7 +299,7 @@ export default function DocsPage() {
             <h3 className="font-heading text-base font-semibold">
               Human understanding matters here
             </h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               Spellbook is built with minimal AI assistance. AI tools may help
               with a task, but contributors are responsible for understanding,
               checking, and standing behind every change they submit. Vibe-coded
@@ -312,7 +312,7 @@ export default function DocsPage() {
 
         <section
           aria-labelledby="accuracy-title"
-          className="mt-10 py-10 border-t"
+          className="mt-10 pt-10 border-t"
         >
           <h2
             id="accuracy-title"
@@ -320,30 +320,29 @@ export default function DocsPage() {
           >
             Accuracy, scope, and feedback
           </h2>
-          <p className="mt-3 leading-6 text-muted-foreground">
+          <p className="mt-3 text-muted-foreground">
             Lessons reflect personal study and research. They may be incomplete,
             simplified, or occasionally incorrect, and they are not a substitute
             for official documentation or professional advice. When a topic is
             version-sensitive, check the current primary source and note which
             version or date your explanation applies to.
           </p>
-          <p className="mt-3 leading-6 text-muted-foreground">
+          <p className="mt-3 text-muted-foreground">
             If you find an issue, share the page or file, what seems wrong, and
             a reliable reference or suggested correction when possible. Use the
             repository’s GitHub issues for discussion and pull requests for a
             concrete change. Please do not include passwords, private keys, or
             other secrets in public issues.
           </p>
-          <a
-            href="https://github.com/fransjesky/spellbook/issues"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-          >
-            Open a GitHub issue
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
         </section>
+
+        <Link
+          href="https://github.com/fransjesky/spellbook/issues"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          Open a GitHub issue
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </article>
     </main>
   );
