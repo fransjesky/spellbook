@@ -114,7 +114,7 @@ export const HomeHeader = () => {
       <div className="container flex h-16 max-w-7xl items-center justify-between">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex items-center gap-2.5"
           aria-label="Spellbook home"
         >
           <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
@@ -214,7 +214,7 @@ export const HomeHeader = () => {
             <NavigationMenuItem>
               <NavigationMenuLink
                 className={`${navigationMenuTriggerStyle()}`}
-                render={<Link href="/docs">Platform docs</Link>}
+                render={<Link href="/docs">Docs</Link>}
               />
             </NavigationMenuItem>
           </NavigationMenuList>

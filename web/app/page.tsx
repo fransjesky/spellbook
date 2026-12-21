@@ -15,7 +15,7 @@ export default function Home() {
         <HomeHeader />
         <main
           id="home"
-          className="container flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col justify-center py-18"
+          className="container flex min-h-svh max-w-7xl flex-col justify-center py-18"
         >
           <HeroSection />
           <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10">
