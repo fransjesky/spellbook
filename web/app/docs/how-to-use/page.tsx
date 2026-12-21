@@ -2,152 +2,300 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpenCheck,
+  PlayingCardsFan,
+  BookOpen,
   CircleHelp,
-  PencilLine,
+  RefreshCcwDot,
+  Compass,
+  Music2,
+  NotebookPen,
   Route,
+  Timer,
+  Waves,
 } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    title: "Choose a subject that matters to you",
-    text: "Begin with a question, skill, or topic you want to understand. Browse the learning paths from the home page and choose the closest match. You do not need to know the whole path before you start.",
+    title: "Choose a starting point",
+    text: "Open the library and pick a subject that matches a question you have today. Programming Languages, Computer Science, Networking & Systems, and Cloud & Cybersecurity are broad entry points; you can narrow your focus once you see what interests you.",
+    cue: "Start with curiosity, not a perfect plan.",
   },
   {
     number: "02",
-    title: "Follow the lesson sequence when there is one",
-    text: "Lessons are easier to follow when foundational ideas come first. If a topic has a suggested order, use it as a guide. If you already know some material, skim it and spend more time on the parts that are new.",
+    title: "Follow the path at your pace",
+    text: "When a topic has an intended order, begin with its foundations and move forward from there. If something is familiar, skim it; if an idea is new, slow down and revisit it. A suggested sequence is there to orient you, not to set a deadline.",
+    cue: "Skip ahead when ready; return when needed.",
   },
   {
     number: "03",
-    title: "Read actively and try the examples",
-    text: "Pause when a term is unfamiliar. Predict what code will do before running it, change an example, and compare the result with your expectation. Active practice helps reveal gaps that passive reading can hide.",
+    title: "Read with a question in mind",
+    text: "Before moving on, try to explain the main idea in your own words. Notice unfamiliar terms, ask what problem an example solves, and connect the new concept to something you already understand.",
+    cue: "Understanding is more useful than finishing quickly.",
   },
   {
     number: "04",
-    title: "Keep your own notes",
-    text: "Write a brief explanation in your own words, record questions, and note links between topics. Your notes do not need to be polished; they should help your future self remember what made sense and what needs another look.",
+    title: "Put the idea to work",
+    text: "For code or technical examples, predict what will happen before you run or change anything. Try a small variation and compare the result with your expectation. If a lesson is conceptual, make up a concrete example or explain the idea to someone else.",
+    cue: "Small experiments make gaps easier to spot.",
   },
   {
     number: "05",
-    title: "Review, connect, and build",
-    text: "Return to earlier lessons after learning a related idea. Small projects, exercises, and explanations to another person are good ways to test whether you can use what you have studied.",
+    title: "Review and choose a next step",
+    text: "Return to earlier material after learning something related. Write down what clicked and what remains unclear, then choose one manageable next action: revisit a prerequisite, try another example, or continue along the path.",
+    cue: "A short review helps learning carry forward.",
   },
 ];
 
 export default function HowToUsePage() {
   return (
-    <main className="relative z-10 mx-auto w-full max-w-7xl py-10">
-      <article className="max-w-7xl">
-        <Link
-          href="/docs"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden="true" /> Documentation
-          overview
-        </Link>
-        <p className="text-sm font-medium text-primary">Getting started</p>
-        <h1 className="mt-2 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-          How to use the library
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-muted-foreground">
-          Spellbook is meant to support your learning, not prescribe one perfect
-          pace. Use the library to find a direction, work through material with
-          intention, and create your own feedback loop through notes, practice,
-          and review.
-        </p>
+    <main className="relative z-10 mx-auto w-full max-w-7xl py-8 sm:py-10">
+      <article>
+        <header className="grid gap-8 border-b pb-9 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-12">
+          <div>
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <BookOpen className="size-4 text-primary" aria-hidden="true" />
+              Study guide
+            </div>
+            <h1 className="max-w-3xl font-heading text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              How to use the <span className="text-primary">library</span>
+            </h1>
+            <p className="mt-5 text-muted-foreground">
+              Spellbook gives you a place to find and follow learning material.
+              Use this guide to turn a topic into a steady study routine—one
+              question, one lesson, and one useful next step at a time.
+            </p>
+          </div>
+        </header>
 
         <section
-          className="mt-12 border-t pt-9"
-          aria-labelledby="workflow-title"
+          aria-labelledby="begin-title"
+          className="grid gap-5 border-b py-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <Route className="size-4" aria-hidden="true" /> A repeatable study
-            loop
+          <div className="flex gap-4">
+            <span className="grid size-11 shrink-0 place-items-center bg-primary text-primary-foreground">
+              <PlayingCardsFan className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-sm font-medium">First stop</p>
+              <h2
+                id="begin-title"
+                className="mt-1 font-heading text-xl font-semibold tracking-tight"
+              >
+                Find a subject in the library
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                Browse the learning categories and featured path on the home
+                page. Pick the topic that best fits what you want to understand,
+                then start with its first useful idea.
+              </p>
+            </div>
           </div>
-          <h2
-            id="workflow-title"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight"
+          <Link
+            href="/#library"
+            className="inline-flex min-h-10 items-center justify-center gap-2 border px-4 text-sm font-medium transition-colors hover:bg-muted sm:ml-14"
           >
-            From choosing a topic to making it stick
-          </h2>
-          <ol className="mt-6 divide-y rounded-xl border bg-card">
-            {steps.map(({ number, title, text }) => (
-              <li key={number} className="flex gap-4 p-5 sm:gap-6 sm:p-6">
-                <span className="pt-1 font-mono text-xs text-primary">
+            Explore the library
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="py-9" aria-labelledby="workflow-title">
+          <div className="flex items-center gap-2 text-sm font-medium">
+            <RefreshCcwDot className="size-4 text-primary" aria-hidden="true" />
+            A repeatable study loop
+          </div>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <h2
+              id="workflow-title"
+              className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Make each lesson work for you
+            </h2>
+            <p className="max-w-md text-sm leading-6 text-muted-foreground">
+              There is no required pace. Use these steps as prompts and adapt
+              them to the subject you are learning.
+            </p>
+          </div>
+
+          <ol className="mt-6 divide-y border bg-card">
+            {steps.map(({ number, title, text, cue }) => (
+              <li
+                key={number}
+                className="grid gap-x-5 gap-y-2 px-4 py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:px-6 sm:py-6"
+              >
+                <span className="row-span-3 font-heading text-2xl font-semibold tracking-tight text-primary/70 sm:text-3xl">
                   {number}
                 </span>
-                <div>
-                  <h3 className="font-heading text-base font-semibold">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                    {text}
-                  </p>
-                </div>
+                <h3 className="font-heading text-base font-semibold tracking-tight sm:text-lg">
+                  {title}
+                </h3>
+                <p className="text-sm leading-6 text-muted-foreground">
+                  {text}
+                </p>
+                <p className="text-xs font-medium text-foreground/75">{cue}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="mt-12 border-t pt-9" aria-labelledby="stuck-title">
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <CircleHelp className="size-4" aria-hidden="true" /> When a lesson
-            feels difficult
+        <section
+          aria-labelledby="focus-title"
+          className="grid gap-5 border-t py-9 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center"
+        >
+          <div>
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <Timer className="size-4 text-primary" aria-hidden="true" />
+              Focus in intervals
+            </div>
+
+            <h2
+              id="focus-title"
+              className="mt-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Study with the Pomodoro technique
+            </h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+              Pomodoro is a time-management method that breaks focused work into
+              short sessions, with brief rests between them. Choose one lesson
+              or question, focus on it for a set interval, then step away for a
+              short break. After a few rounds, take a longer rest. Spellbook
+              will include a built-in Pomodoro timer so you can keep a study
+              session moving without needing a separate timer.
+            </p>
           </div>
-          <h2
-            id="stuck-title"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight"
+          <div
+            className="border bg-card p-5"
+            aria-label="Example Pomodoro cycle"
           >
-            Make the next step smaller
-          </h2>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            Getting stuck is part of learning, especially when a new idea
-            depends on several earlier ones. Identify the exact point where the
-            explanation stops making sense, look for the prerequisite concept,
-            and return to the example with a smaller question in mind. It is
-            fine to move between Spellbook and other references; use this
-            library as your organizing path, not as a restriction on where you
-            can learn.
-          </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              A flexible rhythm
+            </p>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="grid size-11 place-items-center border font-mono text-sm font-semibold">
+                25
+              </span>
+              <div className="text-sm">
+                <p className="font-medium">Focus</p>
+                <p className="text-xs text-muted-foreground">minutes</p>
+              </div>
+              <span className="text-muted-foreground" aria-hidden="true">
+                →
+              </span>
+              <span className="grid size-11 place-items-center border bg-muted/40 font-mono text-sm font-semibold">
+                5
+              </span>
+              <div className="text-sm">
+                <p className="font-medium">Rest</p>
+                <p className="text-xs text-muted-foreground">minutes</p>
+              </div>
+            </div>
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">
+              A common starting point; adjust the intervals to suit your focus.
+            </p>
+          </div>
         </section>
 
         <section
-          className="mt-12 rounded-xl border bg-muted/30 p-5 sm:p-6"
-          aria-labelledby="notes-title"
+          aria-labelledby="ambience-title"
+          className="grid gap-5 border-t py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10"
         >
-          <div className="flex gap-3">
-            <PencilLine
-              className="mt-0.5 size-5 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <div>
-              <h2
-                id="notes-title"
-                className="font-heading text-lg font-semibold"
-              >
-                A simple lesson note
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                After studying, try writing down: what was the main idea, what
-                example helped it click, what is still unclear, and what small
-                thing could you try next? This turns a lesson into a useful
-                checkpoint.
-              </p>
+          <div>
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <Waves className="size-4 text-primary" aria-hidden="true" />
+              Set the atmosphere
+            </div>
+
+            <h2
+              id="ambience-title"
+              className="mt-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Sound for a quieter study space
+            </h2>
+          </div>
+          <div>
+            <p className="text-sm leading-7 text-muted-foreground">
+              Some people focus better with a steady background sound; others
+              prefer music. Spellbook will offer a built-in audio player with
+              ambience such as rain, waterfalls, and flowing rivers, alongside
+              lo-fi music for a more melodic backdrop. Use it when it helps you
+              settle in, or keep it off when silence works better.
+            </p>
+            <div
+              className="mt-4 flex flex-wrap gap-2"
+              aria-label="Planned audio options"
+            >
+              {[
+                { icon: Waves, label: "Rain & water" },
+                { icon: Waves, label: "River ambience" },
+                { icon: Music2, label: "Lo-fi music" },
+              ].map(({ icon: Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-2 border bg-card px-3 py-2 text-xs font-medium"
+                >
+                  <Icon className="size-3.5 text-primary" aria-hidden="true" />{" "}
+                  {label}
+                </span>
+              ))}
             </div>
           </div>
         </section>
 
-        <div className="mt-10 border-t pt-5">
+        <section
+          aria-labelledby="study-title"
+          className="grid grid-cols-2 gap-4 border-t pt-10"
+        >
+          <div className="border bg-muted/20 p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <span className="grid size-9 place-items-center bg-primary text-primary-foreground">
+                <NotebookPen className="size-4" aria-hidden="true" />
+              </span>
+              <h2 className="font-heading text-lg font-semibold">
+                Keep a small study note
+              </h2>
+            </div>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              Spellbook does not currently save lesson progress or notes. If it
+              helps, keep your own notes wherever you prefer: capture the main
+              idea, an example that made it clearer, an open question, and what
+              you want to try next.
+            </p>
+          </div>
+          <div className="border bg-muted/20 p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <span className="grid size-9 place-items-center bg-primary text-primary-foreground">
+                <CircleHelp className="size-4" aria-hidden="true" />
+              </span>
+              <h2 className="font-heading text-lg font-semibold">
+                When you feel stuck
+              </h2>
+            </div>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              Find the exact sentence, term, or step that stopped making sense.
+              Break it into a smaller question, revisit a prerequisite, and try
+              a different example. It is also fine to use other references;
+              treat Spellbook as a helpful route through your learning, not your
+              only source.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
+          <Link
+            href="/docs/about-spellbook"
+            className="inline-flex items-center gap-1.5 hover:underline"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" /> About Spellbook
+          </Link>
           <Link
             href="/docs/about-the-author"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-right hover:underline"
           >
-            Next: About the author{" "}
+            About the author{" "}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </div>
+        </section>
       </article>
     </main>
   );
