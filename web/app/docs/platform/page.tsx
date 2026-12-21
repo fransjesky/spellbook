@@ -235,7 +235,7 @@ export default function PlatformDocsPage() {
 
         <section
           aria-labelledby="resources-title"
-          className="mt-10 py-10 border-t"
+          className="mt-10 pt-10 border-t"
         >
           <div className="flex items-center gap-2 text-sm font-medium">
             <GraphStar className="size-4 text-primary" aria-hidden="true" />

@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import {
   BookOpen,
-  BookOpenCheck,
+  ChevronDown,
   Compass,
   Layers3,
   NotebookTabs,
-  UserRound,
 } from "lucide-react";
 import {
   Sidebar,
@@ -28,6 +28,16 @@ import {
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const isGettingStartedPage =
+    pathname.startsWith("/docs/about-") || pathname === "/docs/how-to-use";
+  const [gettingStartedState, setGettingStartedState] = useState(() => ({
+    pathname,
+    open: isGettingStartedPage,
+  }));
+  const gettingStartedOpen =
+    gettingStartedState.pathname === pathname
+      ? gettingStartedState.open
+      : isGettingStartedPage;
 
   return (
     <Sidebar collapsible="icon">
@@ -76,41 +86,44 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  render={<Link href="/docs/about-spellbook" />}
-                  isActive={
-                    pathname.startsWith("/docs/about-") ||
-                    pathname === "/docs/how-to-use"
+                  type="button"
+                  aria-expanded={gettingStartedOpen}
+                  aria-controls="getting-started-navigation"
+                  onClick={() =>
+                    setGettingStartedState({ pathname, open: !gettingStartedOpen })
                   }
+                  isActive={isGettingStartedPage}
                   tooltip="Getting started"
                 >
                   <Compass />
                   <span>Getting started</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`ml-auto size-4 transition-transform ${gettingStartedOpen ? "rotate-180" : ""}`}
+                  />
                 </SidebarMenuButton>
-                <SidebarMenuSub>
+                <SidebarMenuSub
+                  id="getting-started-navigation"
+                  style={{ display: gettingStartedOpen ? undefined : "none" }}
+                >
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton
                       render={<Link href="/docs/about-spellbook" />}
-                      isActive={pathname === "/docs/about-spellbook"}
                     >
-                      <BookOpen />
                       <span>About Spellbook</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton
                       render={<Link href="/docs/how-to-use" />}
-                      isActive={pathname === "/docs/how-to-use"}
                     >
-                      <BookOpenCheck />
                       <span>How to use the library</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton
                       render={<Link href="/docs/about-the-author" />}
-                      isActive={pathname === "/docs/about-the-author"}
                     >
-                      <UserRound />
                       <span>About the author</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
