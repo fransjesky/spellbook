@@ -2,144 +2,282 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  UserRound,
+  ArrowUpRight,
+  Briefcase,
   BookOpen,
   Code2,
   GraduationCap,
   Heart,
+  Lens,
+  Mail,
 } from "lucide-react";
+
+const contactLinks = [
+  {
+    label: "LinkedIn",
+    detail: "Connect professionally",
+    href: "https://www.linkedin.com/in/fransjesky",
+    icon: Briefcase,
+    primary: true,
+  },
+  {
+    label: "GitHub",
+    detail: "Explore my projects",
+    href: "https://github.com/fransjesky",
+    icon: Code2,
+  },
+  {
+    label: "Email",
+    detail: "email@jesky.dev",
+    href: "mailto:email@jesky.dev",
+    icon: Mail,
+  },
+];
 
 export default function AboutTheAuthorPage() {
   return (
-    <main className="relative z-10 mx-auto w-full max-w-7xl py-10">
-      <article className="max-w-7xl">
-        <Link
-          href="/docs"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden="true" /> Documentation
-          overview
-        </Link>
-        <p className="text-sm font-medium text-primary">Getting started</p>
-        <h1 className="mt-2 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-          About the author
-        </h1>
-        <p className="mt-5 text-lg leading-8 text-muted-foreground">
-          Spellbook is made by a frontend developer and computer science student
-          who wants to keep learning, revisit the fundamentals, and make that
-          process easier to follow.
-        </p>
+    <main className="relative z-10 mx-auto w-full max-w-7xl py-8 sm:py-10">
+      <article>
+        <header className="grid gap-8 border-b pb-9 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-12">
+          <div>
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <UserRound className="size-4 text-primary" aria-hidden="true" />
+              The person behind the project
+            </div>
+
+            <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              About <span className="text-primary">The Author</span>
+            </h1>
+            <p className="mt-5 text-muted-foreground">
+              I’m Frans Jesky, a frontend developer and computer science
+              student. Spellbook grew from the way I like to learn: follow a
+              question, connect ideas, and make a place to return to them.
+            </p>
+          </div>
+
+          <aside className="border bg-card p-5" aria-label="About Frans Jesky">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              A little context
+            </p>
+            <div className="mt-4 space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="grid size-9 shrink-0 place-items-center bg-primary/10 text-primary">
+                  <Code2 className="size-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm font-medium">Frontend developer</p>
+                  <p className="text-xs text-muted-foreground">
+                    5 years of experience
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="grid size-9 shrink-0 place-items-center bg-primary/10 text-primary">
+                  <GraduationCap className="size-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm font-medium">
+                    Computer science student
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Still learning, still building
+                  </p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </header>
 
         <section
-          className="mt-12 border-t pt-9"
-          aria-labelledby="background-title"
+          aria-labelledby="journey-title"
+          className="grid gap-6 border-b py-9 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-12"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <Code2 className="size-4" aria-hidden="true" /> My background
+          <div>
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <Code2 className="size-4 text-primary" aria-hidden="true" />
+              My technical journey
+            </div>
+
+            <h2
+              id="journey-title"
+              className="mt-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              From building interfaces to exploring what’s beneath them
+            </h2>
           </div>
-          <h2
-            id="background-title"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight"
-          >
-            Frontend development and computer science
-          </h2>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            I have five years of professional experience working as a frontend
-            developer. That work has given me practice building interfaces,
-            thinking through how people use software, and turning requirements
-            into working products. I still enjoy the craft of frontend
-            development, but I am also interested in the deeper ideas and
-            systems that software is built on top of.
-          </p>
-          <div className="mt-6 rounded-xl border bg-card p-5 sm:flex sm:items-center sm:gap-5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-              <GraduationCap className="size-5" aria-hidden="true" />
-            </span>
-            <div className="mt-4 sm:mt-0">
-              <p className="text-sm font-semibold">Computer science student</p>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                I am currently studying computer science and have a 3.96 GPA out
-                of 4.00. I am drawn to the field because it combines clear
-                reasoning, creative problem solving, and ideas that can be
-                tested by building things.
+          <div className="space-y-4 text-muted-foreground">
+            <p>
+              Working as a frontend developer for five years has taught me to
+              think about how software feels to use as well as how it is put
+              together. I enjoy shaping an interface into something clear,
+              useful, and considered.
+            </p>
+            <p>
+              Studying computer science gives me room to revisit fundamentals
+              and look beyond the interface: how programming languages express
+              ideas, how systems behave, and how the pieces of computing fit
+              together. I’m interested in the field broadly, and I expect my
+              understanding to keep changing as I learn.
+            </p>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="origin-title"
+          className="grid overflow-hidden border md:grid-cols-[minmax(0,1fr)_18rem]"
+        >
+          <div className="p-6 sm:p-8">
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <BookOpen className="size-4 text-primary" aria-hidden="true" />
+              Why Spellbook began
+            </div>
+
+            <h2
+              id="origin-title"
+              className="mt-3 max-w-2xl font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              A study space, and a way back into the craft
+            </h2>
+            <div className="mt-4 max-w-3xl space-y-4 text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+              <p>
+                I have always wanted a firmer grasp of technical fundamentals,
+                which keeps me learning. I also know how difficult it can be to
+                stay focused when useful material is scattered across
+                tutorials, articles, and documentation. Spellbook grew from the
+                idea of bringing that learning together in one place, with a
+                calmer environment that helps me stay with a subject longer.
+              </p>
+              <p>
+                After years away from coding, I wanted a meaningful project to
+                help me find my rhythm again while learning. I value the craft
+                of building things carefully, so I try to write and understand
+                the code myself, using AI sparingly. I believe steady, attentive
+                work leads to better results, and I hope Spellbook can be useful
+                to others as well as a source of inspiration to keep learning.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col justify-between gap-8 border-t bg-primary p-6 text-primary-foreground md:border-l md:border-t-0 sm:p-8">
+            <Heart className="size-6" aria-hidden="true" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/70">
+                What keeps it growing
+              </p>
+              <p className="mt-3 font-heading text-xl font-semibold leading-snug sm:text-2xl">
+                Stay curious. Start with the basics. Share what helps.
               </p>
             </div>
           </div>
         </section>
 
         <section
-          className="mt-12 border-t pt-9"
-          aria-labelledby="interests-title"
+          aria-labelledby="approach-title"
+          className="grid gap-6 border-b py-9 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-12"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <Heart className="size-4" aria-hidden="true" /> What keeps me
-            curious
+          <div>
+            <div className="mb-5 flex items-center gap-2 text-sm font-medium">
+              <Lens className="size-4 text-primary" aria-hidden="true" />
+              How I approach the project
+            </div>
+
+            <h2
+              id="approach-title"
+              className="mt-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Built as a learning practice
+            </h2>
           </div>
-          <h2
-            id="interests-title"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight"
-          >
-            A continuing interest in computing
-          </h2>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            I am interested in computer science and technology broadly: how
-            programming languages shape the way we express ideas, how systems
-            work underneath the interfaces we use, and how people can turn an
-            understanding of those systems into useful tools. I like learning
-            across areas rather than treating each subject as an isolated
-            island.
-          </p>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            That curiosity is one reason the Spellbook library spans different
-            topics. The goal is not to claim expertise in everything it covers;
-            it is to make room for structured study and to keep a record of the
-            ideas I am working to understand.
-          </p>
+          <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+            <p>
+              Spellbook is a work in progress, shaped by the subjects I’m
+              studying and the explanations I find useful. I want it to make
+              learning feel more connected while staying honest about what I
+              know and what I’m still figuring out.
+            </p>
+            <p>
+              I believe education should be accessible, and I care about
+              respecting people’s privacy. That is why Spellbook is free and
+              open source, with no account needed to use the library. I hope it
+              can be useful to others while continuing to help me learn.
+            </p>
+          </div>
         </section>
 
-        <section className="mt-12 border-t pt-9" aria-labelledby="built-title">
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <BookOpen className="size-4" aria-hidden="true" /> Why I built
-            Spellbook
+        <section aria-labelledby="contact-title" className="py-9">
+          <div className="grid gap-5 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] sm:items-end">
+            <div>
+              <p className="text-sm font-medium text-primary">Get in touch</p>
+              <h2
+                id="contact-title"
+                className="mt-2 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                Find me around the web
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+              Connect with me on LinkedIn, explore my work on GitHub, or send a
+              direct email.
+            </p>
           </div>
-          <h2
-            id="built-title"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight"
-          >
-            A place to learn from the beginning again
-          </h2>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            When I wanted to learn something new, I often had to gather pieces
-            from different sources. I could find useful explanations, but they
-            were spread across many places, and it was hard to keep a clear
-            study path or bring the ideas together. I wanted to centralize that
-            material so I could focus more on understanding and less on keeping
-            track of it.
-          </p>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            I also know that I am rusty in some areas. Starting Spellbook gives
-            me a practical way to begin again from fresh foundations: choose a
-            topic, study it deliberately, and organize what I learn as I go. The
-            project itself is part of that reset. It lets me apply my
-            development experience while revisiting fundamentals and learning
-            new technologies.
-          </p>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            I hope the result can help other people who want a clearer place to
-            start or return to a subject. I am building it first as a tool I
-            need myself, then sharing that tool and its growing library with
-            others.
-          </p>
+          <ul className="mt-5 grid gap-3 md:grid-cols-3">
+            {contactLinks.map(
+              ({ label, detail, href, icon: Icon, primary }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(href.startsWith("https://")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className={`group flex min-h-20 items-center gap-3 border p-4 transition-colors ${primary ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90" : "bg-card hover:bg-muted/50"}`}
+                  >
+                    <span
+                      className={`grid size-9 shrink-0 place-items-center ${primary ? "bg-primary-foreground/15" : "bg-primary/10 text-primary"}`}
+                    >
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">
+                        {label}
+                      </span>
+                      <span
+                        className={`mt-0.5 block truncate text-xs ${primary ? "text-primary-foreground/75" : "text-muted-foreground"}`}
+                      >
+                        {detail}
+                      </span>
+                    </span>
+                    {href.startsWith("https://") && (
+                      <ArrowUpRight
+                        className="size-4 shrink-0 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                </li>
+              ),
+            )}
+          </ul>
         </section>
 
-        <div className="mt-10 border-t pt-5">
+        <nav
+          aria-label="Documentation pages"
+          className="flex items-center justify-between gap-4 border-t pt-5 text-sm font-medium text-primary"
+        >
+          <Link
+            href="/docs/how-to-use"
+            className="inline-flex items-center gap-1.5 hover:underline"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" /> How to use the
+            library
+          </Link>
           <Link
             href="/docs"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-right hover:underline"
           >
-            Back to documentation overview{" "}
+            Documentation overview{" "}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </div>
+        </nav>
       </article>
     </main>
   );

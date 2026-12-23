@@ -7,11 +7,11 @@ import {
   Check,
   CircleChevronsRight,
   Compass,
-  Lightbulb,
+  UsersRoundCollaboration,
   LockKeyhole,
   RotateCcw,
   ShieldCheck,
-  Target,
+  Goal,
   Sprout,
   Orbit,
 } from "lucide-react";
@@ -45,7 +45,6 @@ export default function AboutSpellbookPage() {
               className="size-4 text-primary"
               aria-hidden="true"
             />
-            Getting started <span className="h-px w-6 bg-primary" />
             The story behind the project
           </div>
 
@@ -164,36 +163,41 @@ export default function AboutSpellbookPage() {
         >
           <div>
             <div className="mb-5 flex items-center gap-2 text-sm font-medium">
-              <Lightbulb className="size-4 text-primary" aria-hidden="true" />
-              The reason it began
+              <UsersRoundCollaboration
+                className="size-4 text-primary"
+                aria-hidden="true"
+              />
+              Who it is for
             </div>
             <h2
               id="why-title"
               className="mt-3 font-heading text-2xl font-semibold tracking-tight sm:text-3xl"
             >
-              One place to follow an idea
+              For curious learners at every stage
             </h2>
           </div>
           <div className="space-y-4 text-muted-foreground">
             <p>
-              Learning something new often means moving between articles,
-              videos, tutorials, documentation, and personal notes. That variety
-              can be helpful, but it can also make it hard to remember where an
-              explanation came from, what to study next, or how one concept
-              connects to another.
+              Spellbook is for anyone who wants a clearer way to explore
+              technical subjects: someone starting with the fundamentals, a
+              student connecting ideas across a course, or a developer returning
+              to familiar topics and learning beyond their current specialty.
+              You do not need to arrive with a complete plan or advanced
+              experience.
             </p>
             <p>
-              I wanted a more centralized place to gather and organize what I
-              study. Spellbook is my attempt to make that: a growing collection
-              where I can return to topics, build a clearer path through them,
-              and share the material in a form that is easier to navigate.
+              The library is intended to support self-directed study at
+              different stages. Start with a question, follow a useful path when
+              one is available, and revisit ideas as your understanding
+              develops. Spellbook will keep growing with the people and subjects
+              it serves.
             </p>
           </div>
         </section>
 
         <section aria-labelledby="purpose-title" className="border-t py-10">
           <div className="mb-5 flex items-center gap-2 text-sm font-medium">
-            <Target className="size-4 text-primary" aria-hidden="true" />
+            <Goal className="size-4 text-primary" aria-hidden="true" />
             The purpose
           </div>
           <h2

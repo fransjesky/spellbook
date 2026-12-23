@@ -90,7 +90,10 @@ export function AppSidebar() {
                   aria-expanded={gettingStartedOpen}
                   aria-controls="getting-started-navigation"
                   onClick={() =>
-                    setGettingStartedState({ pathname, open: !gettingStartedOpen })
+                    setGettingStartedState({
+                      pathname,
+                      open: !gettingStartedOpen,
+                    })
                   }
                   isActive={isGettingStartedPage}
                   tooltip="Getting started"
@@ -110,14 +113,7 @@ export function AppSidebar() {
                     <SidebarMenuSubButton
                       render={<Link href="/docs/about-spellbook" />}
                     >
-                      <span>About Spellbook</span>
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                  <SidebarMenuSubItem>
-                    <SidebarMenuSubButton
-                      render={<Link href="/docs/how-to-use" />}
-                    >
-                      <span>How to use the library</span>
+                      <span>About spellbook</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
@@ -125,6 +121,13 @@ export function AppSidebar() {
                       render={<Link href="/docs/about-the-author" />}
                     >
                       <span>About the author</span>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton
+                      render={<Link href="/docs/how-to-use" />}
+                    >
+                      <span>How to use the library</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>

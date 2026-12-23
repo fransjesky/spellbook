@@ -139,20 +139,20 @@ export const HomeHeader = () => {
                     The purpose of Spellbook and how lessons are organized.
                   </ListItem>
                   <ListItem
+                    href="/docs/about-the-author"
+                    title="About The Author"
+                    icon={UserRound}
+                  >
+                    Meet and get to know the person behind this growing study
+                    library.
+                  </ListItem>
+                  <ListItem
                     href="/docs/how-to-use"
                     title="How to use the library"
                     icon={Compass}
                   >
                     Choose a topic, study a lesson, and check your
                     understanding.
-                  </ListItem>
-                  <ListItem
-                    href="/docs/about-the-author"
-                    title="About the author"
-                    icon={UserRound}
-                  >
-                    Meet and get to know the person behind this growing study
-                    library.
                   </ListItem>
                 </ul>
               </NavigationMenuContent>
