@@ -102,7 +102,7 @@ const imageCredits = [
   },
   {
     file: "/03.jpg",
-    category: "Networking & Systems",
+    category: "Networking",
     photographer: "Albert Stoynov",
     photographerUrl:
       "https://unsplash.com/@albertstoynov?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText",
@@ -111,7 +111,7 @@ const imageCredits = [
   },
   {
     file: "/04.jpg",
-    category: "Cloud & Cybersecurity",
+    category: "Cybersecurity",
     photographer: "Kevin Ache",
     photographerUrl:
       "https://unsplash.com/@kevinache?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText",
@@ -299,7 +299,7 @@ export default function PlatformDocsPage() {
                       photoUrl,
                     }) => (
                       <li
-                        key={file}
+                        key={`${file}-${category}`}
                         className="grid gap-1 p-3 text-sm sm:grid-cols-[12rem_1fr] sm:gap-4 sm:p-4"
                       >
                         <div>

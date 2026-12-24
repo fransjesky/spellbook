@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import type { Category } from "./data";
 
@@ -10,7 +11,11 @@ export const CategoryCard = ({ category }: CategoryCardProps) => {
   const Icon = category.icon;
 
   return (
-    <article className="relative isolate min-w-0 overflow-hidden border border-b-2 border-border/80 hover:border-b-primary transition-colors duration-300 ease-in-out bg-card">
+    <Link
+      href={category.href}
+      className="group relative isolate block min-w-0 overflow-hidden border border-b-2 border-border/80 bg-card transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      aria-label={`Browse ${category.title} learning paths`}
+    >
       <div className="relative aspect-[2.15/1] overflow-hidden bg-muted">
         <Image
           src={category.image}
@@ -25,13 +30,13 @@ export const CategoryCard = ({ category }: CategoryCardProps) => {
         </span>
       </div>
       <div className="p-4">
-        <h4 className="font-heading text-base font-semibold leading-snug ">
+        <h4 className="font-heading text-base font-semibold leading-snug">
           {category.title}
         </h4>
         <p className="mt-1.5 text-sm leading-5 text-muted-foreground">
           {category.description}
         </p>
       </div>
-    </article>
+    </Link>
   );
 };

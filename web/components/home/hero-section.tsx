@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export const HeroSection = () => (
   <section className="mb-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -16,11 +15,5 @@ export const HeroSection = () => (
         programming, computer science, and the systems that shape our world.
       </p>
     </div>
-    <Link
-      href="#library"
-      className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      Explore library <ArrowRight className="size-4" aria-hidden="true" />
-    </Link>
   </section>
 );

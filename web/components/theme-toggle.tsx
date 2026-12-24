@@ -4,15 +4,26 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 
 export function ModeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+
+  const toggleTheme = () => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    toast.add({
+      type: "success",
+      title: `${nextTheme === "dark" ? "Dark" : "Light"} mode enabled`,
+      description: `The interface is now using ${nextTheme} mode.`,
+    });
+  };
 
   return (
     <Button
       variant="outline"
       size="icon"
-      onClick={() => setTheme(theme == "light" ? "dark" : "light")}
+      onClick={toggleTheme}
       className="cursor-pointer"
     >
       <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
