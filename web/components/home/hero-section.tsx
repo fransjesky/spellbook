@@ -17,7 +17,7 @@ export const HeroSection = () => (
       </p>
     </div>
     <Link
-      href="#library"
+      href="/learn"
       className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       Explore library <ArrowRight className="size-4" aria-hidden="true" />

@@ -2,12 +2,17 @@ import Link from "next/link";
 import { ModeToggle } from "@/components/theme-toggle";
 import {
   ArrowUpRight,
+  BrainCircuit,
   BookOpenText,
+  Cloud,
   Code2,
   Compass,
   Cpu,
+  Database,
   NotebookTabs,
   Network,
+  Radio,
+  Server,
   ShieldCheck,
   UserRound,
   LayoutGridPlus,
@@ -73,7 +78,7 @@ interface LearningPathItem {
   icon: LucideIcon;
 }
 
-export const HomeHeader = () => {
+export const HomeHeader = ({ sticky = false }: { sticky?: boolean }) => {
   const featuredLearningPaths: LearningPathItem[] = [
     {
       title: "Rust",
@@ -84,33 +89,62 @@ export const HomeHeader = () => {
     },
   ];
 
-  const computerScience: LearningPathItem[] = [
+  const learningSubjects: LearningPathItem[] = [
     {
       title: "Computer Science",
-      href: "/learn/computer-science",
+      href: "/learn?category=Computer%20Science",
       icon: Cpu,
       description:
         "Explore algorithms, data structures, and computing concepts.",
     },
-  ];
-
-  const networking: LearningPathItem[] = [
     {
-      title: "Networking & Systems",
-      href: "/learn/networking-systems",
+      title: "Networking",
+      href: "/learn?category=Networking",
       icon: Network,
-      description: "Learn how networks and software systems work.",
+      description: "Learn how devices communicate and how networks work.",
     },
     {
-      title: "Cloud & Cybersecurity",
-      href: "/learn/cloud-cybersecurity",
+      title: "Systems",
+      href: "/learn?category=Systems",
+      icon: Server,
+      description: "Understand operating systems and computing infrastructure.",
+    },
+    {
+      title: "Cloud",
+      href: "/learn?category=Cloud",
+      icon: Cloud,
+      description: "Explore cloud platforms, services, and deployment.",
+    },
+    {
+      title: "Cybersecurity",
+      href: "/learn?category=Cybersecurity",
       icon: ShieldCheck,
-      description: "Explore cloud infrastructure and practical security.",
+      description: "Study security principles and ways to reduce risk.",
+    },
+    {
+      title: "AI & Machine Learning",
+      href: "/learn?category=AI%20%26%20Machine%20Learning",
+      icon: BrainCircuit,
+      description: "Explore the foundations of systems that learn from data.",
+    },
+    {
+      title: "Databases",
+      href: "/learn?category=Databases",
+      icon: Database,
+      description: "Learn to model, query, and manage data reliably.",
+    },
+    {
+      title: "Internet of Things",
+      href: "/learn?category=Internet%20of%20Things",
+      icon: Radio,
+      description: "Understand connected devices, sensors, and embedded systems.",
     },
   ];
 
   return (
-    <header className="w-full fixed top-0 z-40">
+    <header
+      className={`top-0 z-40 w-full ${sticky ? "sticky border-b bg-background" : "fixed"}`}
+    >
       <div className="container flex h-16 max-w-7xl items-center justify-between">
         <Link
           href="/"
@@ -180,7 +214,7 @@ export const HomeHeader = () => {
                   <p className="col-span-2 mt-1 flex items-center gap-2 px-2 pt-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     More subjects
                   </p>
-                  {[...computerScience, ...networking].map((component) => (
+                  {learningSubjects.map((component) => (
                     <ListItem
                       key={component.title}
                       title={component.title}

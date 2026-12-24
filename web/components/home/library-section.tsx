@@ -49,9 +49,11 @@ export const LibrarySection = () => (
     </div>
 
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 cursor-pointer">
-      {categories.map((category) => (
-        <CategoryCard key={category.title} category={category} />
-      ))}
+      {categories
+        .filter(({ showOnHome }) => showOnHome !== false)
+        .map((category) => (
+          <CategoryCard key={category.title} category={category} />
+        ))}
     </div>
   </section>
 );

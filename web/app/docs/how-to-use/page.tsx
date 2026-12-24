@@ -6,10 +6,8 @@ import {
   BookOpen,
   CircleHelp,
   RefreshCcwDot,
-  Compass,
   Music2,
   NotebookPen,
-  Route,
   Timer,
   Waves,
 } from "lucide-react";
@@ -18,7 +16,7 @@ const steps = [
   {
     number: "01",
     title: "Choose a starting point",
-    text: "Open the library and pick a subject that matches a question you have today. Programming Languages, Computer Science, Networking & Systems, and Cloud & Cybersecurity are broad entry points; you can narrow your focus once you see what interests you.",
+    text: "Open the library and pick a subject that matches a question you have today. Programming Languages, Computer Science, Networking, Systems, Cloud, Cybersecurity, AI & Machine Learning, Databases, and the Internet of Things are broad entry points; you can narrow your focus once you see what interests you.",
     cue: "Start with curiosity, not a perfect plan.",
   },
   {
