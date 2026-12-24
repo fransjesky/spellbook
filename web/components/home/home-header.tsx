@@ -137,13 +137,14 @@ export const HomeHeader = ({ sticky = false }: { sticky?: boolean }) => {
       title: "Internet of Things",
       href: "/learn?category=Internet%20of%20Things",
       icon: Radio,
-      description: "Understand connected devices, sensors, and embedded systems.",
+      description:
+        "Understand connected devices, sensors, and embedded systems.",
     },
   ];
 
   return (
     <header
-      className={`top-0 z-40 w-full ${sticky ? "sticky border-b bg-background" : "fixed"}`}
+      className={`top-0 z-40 w-full ${sticky ? "sticky bg-background" : "fixed"}`}
     >
       <div className="container flex h-16 max-w-7xl items-center justify-between">
         <Link

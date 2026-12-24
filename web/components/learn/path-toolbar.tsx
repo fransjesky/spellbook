@@ -124,10 +124,6 @@ export function PathToolbar({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          Showing <span className="font-medium text-foreground">{visibleCount}</span>{" "}
-          {visibleCount === 1 ? "path" : "paths"}
-        </p>
         {search && (
           <button
             type="button"
@@ -138,7 +134,6 @@ export function PathToolbar({
           </button>
         )}
       </div>
-
     </>
   );
 }

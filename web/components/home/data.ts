@@ -8,6 +8,8 @@ import {
   Network,
   Radio,
   Server,
+  Smartphone,
+  Terminal,
   type LucideIcon,
 } from "lucide-react";
 
@@ -106,6 +108,46 @@ export const categories: Category[] = [
     imageAlt: "Network cables connected to a router",
     icon: Radio,
     href: "/learn?category=Internet%20of%20Things",
+    showOnHome: false,
+  },
+  {
+    title: "Mobile Development",
+    description:
+      "Explore the foundations of building useful experiences for mobile devices.",
+    image: "/02.jpg",
+    imageAlt: "A close-up of a computer processor",
+    icon: Smartphone,
+    href: "/learn?category=Mobile%20Development",
+    showOnHome: false,
+  },
+  {
+    title: "Linux & Command Line",
+    description:
+      "Learn the Linux environment and command-line skills used across modern computing.",
+    image: "/04.jpg",
+    imageAlt: "Rows of servers in a data center",
+    icon: Terminal,
+    href: "/learn?category=Linux%20%26%20Command%20Line",
+    showOnHome: false,
+  },
+  {
+    title: "Web Development",
+    description:
+      "Understand the languages and browser technologies that power the web.",
+    image: "/01.jpg",
+    imageAlt: "A code editor open on a desktop monitor",
+    icon: Code2,
+    href: "/learn?category=Web%20Development",
+    showOnHome: false,
+  },
+  {
+    title: "Software Engineering",
+    description:
+      "Explore the methods that help teams design, test, and maintain software.",
+    image: "/02.jpg",
+    imageAlt: "A close-up of a computer processor",
+    icon: Database,
+    href: "/learn?category=Software%20Engineering",
     showOnHome: false,
   },
 ];
