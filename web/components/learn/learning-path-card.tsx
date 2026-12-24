@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Bookmark, Check, Code2 } from "lucide-react";
 
 import { toast } from "@/components/ui/toast";
@@ -100,16 +99,7 @@ export function LearningPathCard({
             <Bookmark className="size-4" aria-hidden="true" />
           )}
         </button>
-        {path.href ? (
-          <Link
-            href={path.href}
-            className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-          >
-            {content}
-          </Link>
-        ) : (
-          <div className="h-full">{content}</div>
-        )}
+        <div className="h-full">{content}</div>
       </article>
     </li>
   );

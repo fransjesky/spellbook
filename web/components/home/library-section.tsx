@@ -1,11 +1,3 @@
-import { Search } from "lucide-react";
-
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
-
 import { categories } from "./data";
 import { CategoryCard } from "./category-card";
 
@@ -27,28 +19,13 @@ export const LibrarySection = () => (
       </p>
     </div>
 
-    <label htmlFor="library-search" className="sr-only">
-      Search library categories
-    </label>
-    <InputGroup className="mb-6 h-11 rounded-xl bg-card shadow-sm focus-within:ring-2 focus-within:ring-ring/50">
-      <InputGroupAddon align="inline-start">
-        <Search className="size-4 text-muted-foreground" aria-hidden="true" />
-      </InputGroupAddon>
-      <InputGroupInput
-        id="library-search"
-        type="search"
-        placeholder="Search lessons..."
-        autoComplete="off"
-      />
-    </InputGroup>
-
     <div className="mb-3 flex items-center justify-between">
       <h3 className="font-heading text-base font-semibold">
         Browse by category
       </h3>
     </div>
 
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 cursor-pointer">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
       {categories
         .filter(({ showOnHome }) => showOnHome !== false)
         .map((category) => (

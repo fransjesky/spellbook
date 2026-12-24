@@ -82,7 +82,7 @@ export const HomeHeader = ({ sticky = false }: { sticky?: boolean }) => {
   const featuredLearningPaths: LearningPathItem[] = [
     {
       title: "Rust",
-      href: "/learn/rust",
+      href: "/learn?category=Programming%20Languages",
       icon: Code2,
       description:
         "Learn Rust fundamentals, ownership, and practical development.",

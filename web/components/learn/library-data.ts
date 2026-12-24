@@ -7,7 +7,6 @@ export interface LearningPath {
   searchTerms?: string[];
   chapters?: number;
   difficulty: number;
-  href?: string;
   cover: string;
 }
 
@@ -22,7 +21,6 @@ export const learningPaths: LearningPath[] = [
     searchTerms: ["Variables and Mutability", "Ownership"],
     chapters: 19,
     difficulty: 3,
-    href: "/learn/rust",
     cover: "from-orange-500 via-orange-700 to-rose-950",
   },
   {
