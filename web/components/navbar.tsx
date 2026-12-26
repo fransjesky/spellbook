@@ -29,7 +29,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 
-import { Separator } from "../ui/separator";
+import { Separator } from "./ui/separator";
 
 function ListItem({
   title,
@@ -78,7 +78,7 @@ interface LearningPathItem {
   icon: LucideIcon;
 }
 
-export const HomeHeader = ({ sticky = false }: { sticky?: boolean }) => {
+export const Navbar = ({ sticky = false }: { sticky?: boolean }) => {
   const featuredLearningPaths: LearningPathItem[] = [
     {
       title: "Rust",
