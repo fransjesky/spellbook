@@ -1,7 +1,7 @@
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 import { FeaturedLessonSection } from "@/components/home/featured-lesson-section";
 import { HeroSection } from "@/components/home/hero-section";
-import { Navbar } from "@/components/navbar";
-import { HomeFooter } from "@/components/home/home-footer";
 import { LibrarySection } from "@/components/home/library-section";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
           <LibrarySection />
         </div>
       </main>
-      <HomeFooter />
+      <Footer fixed />
     </div>
   );
 }
