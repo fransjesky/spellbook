@@ -51,7 +51,7 @@ const documents = [
 export default function DocsPage() {
   return (
     <>
-      <main className="relative mx-auto w-full max-w-7xl py-10">
+      <main className="relative mx-auto w-full max-w-7xl pt-5 pb-10">
         <article className="max-w-7xl">
           <div className="mb-5 flex items-center gap-2 text-sm font-medium">
             <BookOpen className="size-4 text-primary" aria-hidden="true" />

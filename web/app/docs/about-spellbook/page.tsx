@@ -39,7 +39,7 @@ const values: { icon: LucideIcon; title: string; body: string }[] = [
 export default function AboutSpellbookPage() {
   return (
     <>
-      <main className="relative z-10 mx-auto w-full max-w-7xl py-10">
+      <main className="relative z-10 mx-auto w-full max-w-7xl pt-5 pb-10">
         <article className="max-w-7xl">
           <header>
             <div className="mb-5 flex items-center gap-2 text-sm font-medium">
@@ -217,11 +217,11 @@ export default function AboutSpellbookPage() {
               as your understanding grows.
             </p>
 
-            <div className="mt-6 grid grid-cols-3 gap-3">
+            <div className="mt-6 grid lg:grid-cols-3 gap-2 lg:gap-4">
               {values.map(({ icon: Icon, title, body }) => (
                 <section
                   key={title}
-                  className="grid border gap-3 p-4 sm:grid-cols-[2.25rem_1fr] sm:gap-4 sm:p-5"
+                  className="grid border gap-4 p-4 grid-cols-[2.25rem_1fr] sm:gap-4 sm:p-5"
                 >
                   <span className="grid size-10 place-items-center bg-primary text-white">
                     <Icon className="size-5" aria-hidden="true" />

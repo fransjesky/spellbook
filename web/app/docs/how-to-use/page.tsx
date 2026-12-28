@@ -49,7 +49,7 @@ const steps = [
 export default function HowToUsePage() {
   return (
     <>
-      <main className="relative z-10 mx-auto w-full max-w-7xl py-8 sm:py-10">
+      <main className="relative z-10 mx-auto w-full max-w-7xl pt-5 pb-10">
         <article>
           <header className="grid gap-8 border-b pb-9 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-12">
             <div>
