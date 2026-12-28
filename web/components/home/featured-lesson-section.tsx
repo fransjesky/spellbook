@@ -38,9 +38,9 @@ export const FeaturedLessonSection = () => (
     aria-labelledby="featured-title"
     className="min-w-0 scroll-mt-24"
   >
-    <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-      <span className="size-1.5 rounded-full bg-primary" />
-      Featured learning path
+    <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+      <span className="size-1.5  rounded-full bg-primary" />
+      Rust learning path
     </div>
     <Card className="border-border/80 bg-card shadow-xl shadow-black/5 dark:shadow-black/20">
       <CardHeader className="gap-4 border-b border-border/70 pb-5">
@@ -61,7 +61,7 @@ export const FeaturedLessonSection = () => (
         <div>
           <h2
             id="featured-title"
-            className="font-heading text-xl font-semibold sm:text-2xl"
+            className="font-heading text-lg lg:text-xl font-semibold sm:text-2xl"
           >
             Variables and Mutability
           </h2>

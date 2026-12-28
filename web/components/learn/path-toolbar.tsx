@@ -38,7 +38,7 @@ export function PathToolbar({
             Learning paths
           </h2>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           <div
             role="group"
             aria-label="Learning path view"
@@ -52,7 +52,7 @@ export function PathToolbar({
             >
               <BookOpen className="size-3.5" aria-hidden="true" />
               All paths
-              <span className="rounded-full bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              <span className="rounded-full bg-muted pt-0.5 w-4.5 h-4.5 flex items-center justify-center font-heading text-[10px] text-muted-foreground">
                 {totalCount}
               </span>
             </button>
@@ -64,12 +64,12 @@ export function PathToolbar({
             >
               <Bookmark className="size-3.5" aria-hidden="true" />
               Saved
-              <span className="rounded-full bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              <span className="rounded-full bg-muted pt-0.5 w-4.5 h-4.5 flex items-center justify-center font-heading text-[10px] text-muted-foreground">
                 {savedCount}
               </span>
             </button>
           </div>
-          <label className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>Sort by</span>
             <span className="relative inline-flex items-center">
               <select

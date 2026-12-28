@@ -1,4 +1,11 @@
 import { categories } from "@/components/home/data";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface SubjectFilterProps {
   selectedCategory: string;
@@ -17,7 +24,7 @@ export function SubjectFilter({
           Follow what interests you.
         </p>
       </div>
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+      <div className="mt-4 hidden lg:flex flex-col gap-2 lg:gap-1">
         {["All subjects", ...categories.map(({ title }) => title)].map(
           (category) => {
             const active = selectedCategory === category;
@@ -39,6 +46,44 @@ export function SubjectFilter({
             );
           },
         )}
+      </div>
+      <div className="mt-4 flex lg:hidden">
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={<Button variant="outline" />}
+            className="w-full"
+          >
+            View Subjects
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {["All subjects", ...categories.map(({ title }) => title)].map(
+              (category) => {
+                const active = selectedCategory === category;
+
+                return (
+                  <DropdownMenuItem
+                    nativeButton
+                    key={category}
+                    render={
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => onSelect(category)}
+                        className={`w-full inline-flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap px-3 py-2.5 text-left text-sm transition-colors lg:w-full lg:border-transparent ${active ? "border-primary/25 bg-primary/8 font-medium text-foreground lg:border-primary/20" : "border-border bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground lg:bg-transparent"}`}
+                      >
+                        <span
+                          className={`size-1.5 shrink-0 ${active ? "bg-primary" : "bg-border"}`}
+                          aria-hidden="true"
+                        />
+                        <span className="min-w-0 truncate">{category}</span>
+                      </button>
+                    }
+                  ></DropdownMenuItem>
+                );
+              },
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </aside>
   );

@@ -7,7 +7,7 @@ export const HeroSection = () => (
         <Sparkles className="size-4 text-primary" aria-hidden="true" /> A study
         library for curious minds
       </div>
-      <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+      <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
         Learn. Practice. <span className="text-primary">Build.</span>
       </h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">

@@ -26,7 +26,7 @@ export const SourceCodePreview = ({ source }: SourceCodeProps) => {
           <span className="size-2.5 rounded-full bg-rose-400" />
         </span>
       </CodeBlockHeader>
-      <CodeBlockContent lineNumbers className="leading-relaxed">
+      <CodeBlockContent lineNumbers className="leading-relaxed scrollbar-none">
         {codes.map((line, index) => (
           <CodeBlockLine key={index}>{line}</CodeBlockLine>
         ))}

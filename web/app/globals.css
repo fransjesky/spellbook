@@ -131,6 +131,7 @@
 
 @utility container {
   margin-inline: auto;
+  padding: 0 1rem;
 }
 
 @property --library-cta-angle {
@@ -145,7 +146,7 @@
   display: inline-flex;
   overflow: hidden;
   border-radius: calc(var(--radius) + 0.75rem);
-  padding: 1.5px;
+  padding: 2px;
   background: transparent;
 }
 
@@ -165,7 +166,7 @@
     transparent 360deg
   );
   content: "";
-  animation: library-cta-orbit 2.8s linear infinite;
+  animation: library-cta-orbit 2s linear infinite;
   mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
