@@ -266,21 +266,21 @@ export default function AboutSpellbookPage() {
             </span>
           </section>
 
-          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
+          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium">
             <Link
               href="/docs/platform"
               className="inline-flex items-center gap-1.5 hover:underline"
             >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              Back: Platform guide
+              <ArrowLeft className="size-4 text-primary" aria-hidden="true" />
+              Platform guide
             </Link>
 
             <Link
-              href="/docs/how-to-use"
+              href="/docs/about-the-author"
               className="inline-flex items-center gap-1.5 text-right hover:underline"
             >
-              Next: How to use the library
-              <ArrowRight className="size-4" aria-hidden="true" />
+              About the author
+              <ArrowRight className="size-4 text-primary" aria-hidden="true" />
             </Link>
           </section>
         </article>

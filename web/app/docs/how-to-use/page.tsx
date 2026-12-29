@@ -6,6 +6,7 @@ import {
   BookOpen,
   CircleHelp,
   RefreshCcwDot,
+  Bell,
   Music2,
   NotebookPen,
   Timer,
@@ -49,7 +50,7 @@ const steps = [
 export default function HowToUsePage() {
   return (
     <>
-      <main className="relative z-10 mx-auto w-full max-w-7xl pt-5 pb-10">
+      <main className="relative z-10 mx-auto w-full max-w-7xl py-8 sm:pb-10">
         <article>
           <header className="grid gap-8 border-b pb-9 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-12">
             <div>
@@ -233,9 +234,9 @@ export default function HowToUsePage() {
                 aria-label="Planned audio options"
               >
                 {[
-                  { icon: Waves, label: "Rain & water" },
-                  { icon: Waves, label: "River ambience" },
-                  { icon: Music2, label: "Lo-fi music" },
+                  { icon: Bell, label: "Pomodoro Bell" },
+                  { icon: Waves, label: "Soundscapes" },
+                  { icon: Music2, label: "Lo-fi Music" },
                 ].map(({ icon: Icon, label }) => (
                   <span
                     key={label}
@@ -254,7 +255,7 @@ export default function HowToUsePage() {
 
           <section
             aria-labelledby="study-title"
-            className="grid grid-cols-2 gap-4 border-t pt-10"
+            className="grid lg:grid-cols-2 gap-4 border-t pt-10"
           >
             <div className="border bg-muted/20 p-5 sm:p-6">
               <div className="flex items-center gap-3">
@@ -291,13 +292,13 @@ export default function HowToUsePage() {
             </div>
           </section>
 
-          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
+          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium">
             <Link
-              href="/docs/about-spellbook"
+              href="/docs/about-the-author"
               className="inline-flex items-center gap-1.5 hover:underline"
             >
-              <ArrowLeft className="size-4" aria-hidden="true" /> About
-              Spellbook
+              <ArrowLeft className="size-4 text-primary" aria-hidden="true" />
+              About the author
             </Link>
           </section>
         </article>
