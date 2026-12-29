@@ -42,7 +42,7 @@ export function PathToolbar({
           <div
             role="group"
             aria-label="Learning path view"
-            className="inline-flex h-11 items-center rounded-lg border bg-muted/40 p-1"
+            className="inline-flex h-10 items-center rounded-lg border bg-muted/40 p-1"
           >
             <button
               type="button"
@@ -52,7 +52,7 @@ export function PathToolbar({
             >
               <BookOpen className="size-3.5" aria-hidden="true" />
               All paths
-              <span className="rounded-full bg-muted pt-0.5 w-4.5 h-4.5 flex items-center justify-center font-heading text-[10px] text-muted-foreground">
+              <span className="rounded-full bg-muted pt-0.5 w-4.5 h-4.5 hidden lg:flex items-center justify-center font-heading text-[10px] text-muted-foreground">
                 {totalCount}
               </span>
             </button>
@@ -64,20 +64,19 @@ export function PathToolbar({
             >
               <Bookmark className="size-3.5" aria-hidden="true" />
               Saved
-              <span className="rounded-full bg-muted pt-0.5 w-4.5 h-4.5 flex items-center justify-center font-heading text-[10px] text-muted-foreground">
+              <span className="rounded-full bg-muted pt-0.5 w-4.5 h-4.5 hidden lg:flex items-center justify-center font-heading text-[10px] text-muted-foreground">
                 {savedCount}
               </span>
             </button>
           </div>
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span>Sort by</span>
             <span className="relative inline-flex items-center">
               <select
                 value={sortOrder}
                 onChange={(event) =>
                   onSortOrderChange(event.target.value as SortOrder)
                 }
-                className="h-9 max-w-48 appearance-none border bg-card py-0 pl-2.5 pr-9 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-10 max-w-48 appearance-none border bg-card py-0 pl-2.5 pr-9 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {sortOptions.map(({ id, label }) => (
                   <option key={id} value={id}>
