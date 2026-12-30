@@ -235,19 +235,22 @@ export default function AboutTheAuthorPage() {
                       {...(href.startsWith("https://")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className={`group flex min-h-20 items-center gap-3 border p-4 transition-colors ${primary ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90" : "bg-card hover:bg-muted/50"}`}
+                      className={`group flex min-h-20 items-center gap-3 border p-4 transition-colors bg-background hover:border-primary`}
                     >
                       <span
-                        className={`grid size-9 shrink-0 place-items-center ${primary ? "bg-primary-foreground/15" : "bg-primary/10 text-primary"}`}
+                        className={`grid size-9 shrink-0 place-items-center bg-primary`}
                       >
-                        <Icon className="size-4" aria-hidden="true" />
+                        <Icon
+                          className="size-4 text-white"
+                          aria-hidden="true"
+                        />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold">
                           {label}
                         </span>
                         <span
-                          className={`mt-0.5 block truncate text-xs ${primary ? "text-primary-foreground/75" : "text-muted-foreground"}`}
+                          className={`mt-0.5 block truncate text-xs text-muted-foreground`}
                         >
                           {detail}
                         </span>

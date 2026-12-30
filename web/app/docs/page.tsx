@@ -147,10 +147,13 @@ export default function DocsPage() {
                 </p>
                 <Link
                   href="/docs/about-spellbook"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
                 >
                   Start with About Spellbook
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-4 text-primary"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </div>
