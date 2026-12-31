@@ -103,7 +103,6 @@ export function PathToolbar({
         />
         <input
           id="path-search"
-          type="search"
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder="Search a lesson, topic, or language..."
@@ -118,18 +117,6 @@ export function PathToolbar({
             aria-label="Clear search"
           >
             <X className="size-4" aria-hidden="true" />
-          </button>
-        )}
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        {search && (
-          <button
-            type="button"
-            onClick={onClearFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-          >
-            <X className="size-3.5" aria-hidden="true" /> Clear filters
           </button>
         )}
       </div>
