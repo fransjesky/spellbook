@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, BookOpenText } from "lucide-react";
 
 import {
@@ -85,10 +86,12 @@ export const FeaturedLessonSection = () => (
             <p className="text-xs text-muted-foreground">19 chapters</p>
           </div>
         </div>
-        <Button variant="default" className="cursor-pointer">
-          Start Lesson
-          <ArrowRight data-icon="inline-end" />
-        </Button>
+        <Link href="/learn/rust">
+          <Button variant="default" className="cursor-pointer">
+            Start Lesson
+            <ArrowRight data-icon="inline-end" />
+          </Button>
+        </Link>
       </CardFooter>
     </Card>
   </section>
