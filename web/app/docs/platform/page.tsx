@@ -363,21 +363,21 @@ export default function PlatformDocsPage() {
             </div>
           </section>
 
-          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
+          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium">
             <Link
               href="/docs"
               className="inline-flex items-center gap-1.5 hover:underline"
             >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              Back: Docs overview
+              <ArrowLeft className="size-4 text-primary" aria-hidden="true" />
+              Docs overview
             </Link>
 
             <Link
               href="/docs/about-spellbook"
               className="inline-flex items-center gap-1.5 hover:underline"
             >
-              Next: About Spellbook
-              <ArrowRight className="size-4" aria-hidden="true" />
+              About Spellbook
+              <ArrowRight className="size-4 text-primary" aria-hidden="true" />
             </Link>
           </section>
         </article>

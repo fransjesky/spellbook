@@ -52,7 +52,7 @@ export default function AboutTheAuthorPage() {
                 About <span className="text-primary">The Author</span>
               </h1>
               <p className="mt-5 text-muted-foreground">
-                I’m Frans Jesky, a frontend developer and computer science
+                I’m Frans Jesky, a software engineer and computer science
                 student. Spellbook grew from the way I like to learn: follow a
                 question, connect ideas, and make a place to return to them.
               </p>
@@ -71,9 +71,9 @@ export default function AboutTheAuthorPage() {
                     <Code2 className="size-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-sm font-medium">Frontend developer</p>
+                    <p className="text-sm font-medium">Software engineer</p>
                     <p className="text-xs text-muted-foreground">
-                      5 years of experience
+                      5+ years of experience
                     </p>
                   </div>
                 </div>
@@ -113,10 +113,10 @@ export default function AboutTheAuthorPage() {
             </div>
             <div className="space-y-4 text-muted-foreground">
               <p>
-                Working as a frontend developer for five years has taught me to
-                think about how software feels to use as well as how it is put
-                together. I enjoy shaping an interface into something clear,
-                useful, and considered.
+                Working as a software engineer for mora than five years has
+                taught me to think about how software feels to use as well as
+                how it is put together. I enjoy shaping an interface into
+                something clear, useful, and considered.
               </p>
               <p>
                 Studying computer science gives me room to revisit fundamentals
@@ -235,19 +235,22 @@ export default function AboutTheAuthorPage() {
                       {...(href.startsWith("https://")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className={`group flex min-h-20 items-center gap-3 border p-4 transition-colors ${primary ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90" : "bg-card hover:bg-muted/50"}`}
+                      className={`group flex min-h-20 items-center gap-3 border p-4 transition-colors bg-background hover:border-primary`}
                     >
                       <span
-                        className={`grid size-9 shrink-0 place-items-center ${primary ? "bg-primary-foreground/15" : "bg-primary/10 text-primary"}`}
+                        className={`grid size-9 shrink-0 place-items-center bg-primary`}
                       >
-                        <Icon className="size-4" aria-hidden="true" />
+                        <Icon
+                          className="size-4 text-white"
+                          aria-hidden="true"
+                        />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold">
                           {label}
                         </span>
                         <span
-                          className={`mt-0.5 block truncate text-xs ${primary ? "text-primary-foreground/75" : "text-muted-foreground"}`}
+                          className={`mt-0.5 block truncate text-xs text-muted-foreground`}
                         >
                           {detail}
                         </span>
@@ -267,21 +270,21 @@ export default function AboutTheAuthorPage() {
 
           <nav
             aria-label="Documentation pages"
-            className="flex items-center justify-between gap-4 border-t pt-5 text-sm font-medium text-primary"
+            className="flex items-center justify-between gap-4 border-t pt-5 text-sm font-medium"
           >
             <Link
-              href="/docs/how-to-use"
+              href="/docs/about-spellbook"
               className="inline-flex items-center gap-1.5 hover:underline"
             >
-              <ArrowLeft className="size-4" aria-hidden="true" /> How to use the
-              library
+              <ArrowLeft className="size-4 text-primary" aria-hidden="true" />
+              About Spellbook
             </Link>
             <Link
-              href="/docs"
+              href="/docs/how-to-use"
               className="inline-flex items-center gap-1.5 text-right hover:underline"
             >
-              Documentation overview
-              <ArrowRight className="size-4" aria-hidden="true" />
+              How to use the library
+              <ArrowRight className="size-4 text-primary" aria-hidden="true" />
             </Link>
           </nav>
         </article>

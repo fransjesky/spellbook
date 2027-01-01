@@ -25,7 +25,7 @@ export function LibraryBrowser() {
     ({ title }) => title === requestedCategory,
   )
     ? requestedCategory!
-    : "All subjects";
+    : "All Subjects";
 
   const [search, setSearch] = useState("");
   const [showSavedOnly, setShowSavedOnly] = useState(false);
@@ -40,7 +40,7 @@ export function LibraryBrowser() {
   const visiblePaths = learningPaths
     .filter((path) => {
       const matchesCategory =
-        selectedCategory === "All subjects" ||
+        selectedCategory === "All Subjects" ||
         path.category === selectedCategory;
       const matchesSaved = !showSavedOnly || savedPaths.includes(path.id);
       const searchableText = [
@@ -72,7 +72,7 @@ export function LibraryBrowser() {
 
   const selectCategory = (category: string) => {
     const nextParams = new URLSearchParams(searchParams.toString());
-    if (category === "All subjects") {
+    if (category === "All Subjects") {
       nextParams.delete("category");
     } else {
       nextParams.set("category", category);

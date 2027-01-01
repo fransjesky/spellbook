@@ -147,10 +147,13 @@ export default function DocsPage() {
                 </p>
                 <Link
                   href="/docs/about-spellbook"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
                 >
                   Start with About Spellbook
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-4 text-primary"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </div>
@@ -342,12 +345,12 @@ export default function DocsPage() {
             </p>
           </section>
 
-          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium text-primary">
+          <section className="mt-5 w-full flex justify-between items-center text-sm font-medium">
             <Link
               href="https://github.com/fransjesky/spellbook/issues"
               className="inline-flex items-center gap-1.5 text-right hover:underline"
             >
-              <CircleDot className="size-4" aria-hidden="true" />
+              <CircleDot className="size-4 text-primary" aria-hidden="true" />
               Open a GitHub issue
             </Link>
 
@@ -355,8 +358,8 @@ export default function DocsPage() {
               href="/docs/platform"
               className="inline-flex items-center gap-1.5 text-right hover:underline"
             >
-              Start: Platform guide
-              <ArrowRight className="size-4" aria-hidden="true" />
+              Platform guide
+              <ArrowRight className="size-4 text-primary" aria-hidden="true" />
             </Link>
           </section>
         </article>

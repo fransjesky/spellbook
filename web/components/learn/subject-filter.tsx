@@ -25,7 +25,7 @@ export function SubjectFilter({
         </p>
       </div>
       <div className="mt-4 hidden lg:flex flex-col gap-2 lg:gap-1">
-        {["All subjects", ...categories.map(({ title }) => title)].map(
+        {["All Subjects", ...categories.map(({ title }) => title)].map(
           (category) => {
             const active = selectedCategory === category;
 
@@ -53,10 +53,10 @@ export function SubjectFilter({
             render={<Button variant="outline" />}
             className="w-full"
           >
-            View Subjects
+            {selectedCategory}
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            {["All subjects", ...categories.map(({ title }) => title)].map(
+            {["All Subjects", ...categories.map(({ title }) => title)].map(
               (category) => {
                 const active = selectedCategory === category;
 
